@@ -254,11 +254,11 @@ a:focus-visible {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.4rem;
 }
 .research-box li {
   font-size: 1rem;
-  line-height: 1.45;
+  line-height: 1.55;
   padding-left: 0.85rem;
   position: relative;
 }
@@ -385,9 +385,32 @@ a:focus-visible {
 .group-list {
   list-style: none;
   padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+.group-list > li {
+  min-width: 0;
+  padding: 1.225rem 1.275rem;
+  border: none;
+  border-radius: 16px;
+  background: var(--surface-raised);
+  overflow-wrap: anywhere;
+}
+.group-list .group-detail {
+  margin-top: 0.5rem;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.25rem;
+}
+.group-role { font-weight: 500; }
+.group-date { color: var(--muted); }
+.group-extra { color: var(--body-color); margin-top: 0.25rem; }
+@media (max-width: 800px) {
+  .group-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .group-list { grid-template-columns: minmax(0, 1fr); }
 }
 .group-name {
   font-weight: 600;
@@ -463,9 +486,7 @@ a:focus-visible {
   gap: 0.3rem;
 }
 .nav-links {
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  flex-wrap: wrap;
   width: 100%;
   justify-content: center;
   gap: 0;
@@ -489,8 +510,24 @@ a:focus-visible {
   .exp-dates { text-align: left; }
 }
 
+@media (min-width: 601px) and (max-width: 900px) {
+  .site-nav .container {
+    flex-direction: column;
+    height: auto;
+    padding-top: 0.5rem;
+    padding-bottom: 0.4rem;
+    gap: 0.3rem;
+  }
+  .nav-links { justify-content: center; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
+}
+
+/* Service event titles */
+#page-experience .service-title {
+  color: var(--accent);
 }
   </style>
 </head>
@@ -503,9 +540,11 @@ a:focus-visible {
     <ul class="nav-links">
       <li><a class="active" data-nav="about" role="button" tabindex="0">About</a></li>
       <li><a data-nav="publications" role="button" tabindex="0">Publications</a></li>
+      <li><a data-nav="awards" role="button" tabindex="0">Awards and Grants</a></li>
       <li><a data-nav="group" role="button" tabindex="0">Group</a></li>
       <li><a data-nav="teaching" role="button" tabindex="0">Teaching</a></li>
       <li><a data-nav="experience" role="button" tabindex="0">Service</a></li>
+      <li><a data-nav="openings" role="button" tabindex="0">Openings</a></li>
     </ul>
   </div>
 </nav>
@@ -541,6 +580,7 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
       <p style="font-size:1rem; line-height:1.7; margin-bottom:1.25rem;">Selected Publications and some ongoing projects: </p>
       <div class="research-boxes">
         <div class="research-box">
+
           <h3>Edge and Cloud Computing</h3>
           <ul>
             <li>
@@ -566,6 +606,7 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
           </ul>
         </div>
         <div class="research-box">
+
           <h3>Federated and Distributed Learning</h3>
           <ul>
             <li>Multiple Model Federated learning. 
@@ -576,13 +617,14 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
                 <a href="https://arxiv.org/abs/2504.05138">Preprint '25</a>
   </div>
             </li>
-            <li>Asynchronous and decentralized FL</li>
+            <li>Asynchronous and decentralized FL
             <div class="research-papers">
     <a href="https://dl.acm.org/doi/10.1145/3565287.3610264">MobiHoc '23</a> ·
     <a href="https://ieeexplore.ieee.org/document/11231365">TMC '25</a> ·
     <a href="https://ieeexplore.ieee.org/document/11271539">TMC '26</a> ·
     <a href="https://arxiv.org/abs/2606.10124">UAI '26</a>
   </div>
+            </li>
             <li>Federated fine-tuning of larger models</li>
 <li>
   Multi-agent collaboration
@@ -594,6 +636,7 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
           </ul>
         </div>
         <div class="research-box">
+
           <h3>Network Optimization and Intelligence </h3>
           <ul>
 <li>
@@ -601,8 +644,8 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
   <div class="research-papers">
      NTN: <a href="https://doi.org/10.1109/GLOBECOM52923.2024.10901675">GLOBECOM '24</a> ·
     <a href="https://doi.org/10.1109/TWC.2025.3574319">TWC '25</a> ·  
-    <a href="https://ieeexplore.ieee.org/abstract/document/11540409/">TWC '26a</a> · 
-    Low-Powered IoT: <a href="https://ieeexplore.ieee.org/abstract/document/11456334/">TWC '26b</a> ·
+    <a href="https://ieeexplore.ieee.org/abstract/document/11540409/">TWC '26a</a><br>
+    Low-Powered IoT: <a href="https://ieeexplore.ieee.org/abstract/document/11456334/">TWC '26b</a><br>
     Fairness: <a href="https://ieeexplore.ieee.org/abstract/document/11555494/">WCNC '26</a>
   </div>
 </li>
@@ -724,80 +767,6 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
       </div>
     </div>
 
-    <hr class="divider" style="margin-top:2.5rem;">
-
-    <div class="news-section">
-      <p class="section-label">Research Projects</p>
-      <ul class="news-list">
-        <li><span class="news-date">2026&ndash;2029</span><span>Task PI, IAF-ICP, SUTD-MediaTek Joint Laboratory, &ldquo;Towards Carbon-Aware Computing and Learning in Wireless Networks: Optimization, and Algorithms, and Analysis&rdquo;.</span></li>
-        <li><span class="news-date">2026&ndash;2029</span><span>Task Co-PI, IAF-ICP, SUTD-MediaTek Joint Laboratory, &ldquo;Towards Deployment of Large Language Models in Telecommunication Networks: Accuracy, Speed, Efficiency&rdquo;.</span></li>
-        <li><span class="news-date">2025&ndash;2026</span><span>PI, Temasek Laboratories TL@SUTD Seed Grant, &ldquo;Decentralized Federated ML at Scale: Analysis, Design and Evaluation&rdquo;. SGD&nbsp;$200,000.</span></li>
-
-      </ul>
-    </div>
-
-    <hr class="divider" style="margin-top:2.5rem;">
-
-    <div class="news-section">
-      <p class="section-label">Honours &amp; Awards</p>
-      <ul class="news-list" style="gap:0.4rem;">
-        <li>Rising Star Paper Award, IEEE International Conference on Wireless and Mobile Computing, Networking and Communications (WiMob) 2026.</li>
-        <li>Best Student Paper Award, AAAI Machine Learning for Wireless Communication and Networks (ML4Wireless) Workshop, 2026.</li>
-        <li>First Place, Multi-Agents Track, LLM Agents MOOC Hackathon hosted by Berkeley RDI, 2025.</li>
-        <li>Best Poster Award, IEEE International Conference on Distributed Computing Systems (ICDCS), 2024.</li>
-        <li>Early Career Award, Singapore Ministry of Education (MOE) Teaching and Academic Research Talent (START) Scheme, 2024.</li>
-        <li>Best Poster Award, IEEE/ACM International Conference on Information Processing in Sensor Networks (IPSN), held at CPS-IoT Week, 2023.</li>
-        <li>SUTD Presidential Postdoctoral Fellowship (PPF), under the Singapore MOE START Scheme, 2021&ndash;2023.</li>
-        <li>A*Star Computing and Information Science Scholarship (ACIS), 2019&ndash;2020.</li>
-        <li>A*Star Graduate Scholarship, 2017&ndash;2019.</li>
-        <li>Dean&rsquo;s List &ndash; School of Physical and Mathematical Sciences, NTU, AY 2013/2014.</li>
-        <li>A*Star Chairman&rsquo;s Honours List, 2014.</li>
-        <li>NTU President Research Scholar, as part of the URECA Research Programme, 2014.</li>
-        <li>SMURF: Singapore&ndash;MIT Undergraduate Research Fellowship, as part of an internship at SMART, CREATE, Singapore, 2014.</li>
-        <li>A*STAR Undergraduate Scholarship, 2012&ndash;2016.</li>
-        <li>NTU CN Yang Scholars&rsquo; Programme, 2012&ndash;2016.</li>
-      </ul>
-    </div>
-
-    <hr class="divider" style="margin-top:2.5rem;">
-
-    <div class="news-section">
-      <p class="section-label">Honours &amp; Awards (Mentored Students)</p>
-      <ul class="news-list" style="gap:0.4rem;">
-        <li>Bronze Award, IEEE 6G Summit Singapore&rsquo;s Student Thesis Pitch Competition, to Nan Li, 2026.</li>
-        <li>Entrepreneurship Capstone Team Bungus: Finalist at Singapore MIT15K competition, 2025.</li>
-        <li>Entrepreneurship Capstone Team Fitback: 1st Place, Design AI Award, InspireCon 2025.</li>
-        <li>Entrepreneurship Capstone Teams Fitback (Untradox) and KagaMe: Featured groups for InspireCon 2025.</li>
-      </ul>
-    </div>
-
-    <hr class="divider" style="margin-top:2.5rem;">
-
-    <div class="news-section">
-      <p class="section-label">Code &amp; Resources</p>
-      <div style="display:flex; flex-direction:column; gap:1rem;">
-        <div>
-          <div style="font-weight:600; color:var(--ink); font-size:1rem;">[Project/Tool Name]</div>
-          <div style="font-size:0.87rem; margin-bottom:0.3rem;">To be added.</div>
-        </div>
-      </div>
-    </div>
-
-    <hr class="divider" style="margin-top:2.5rem;">
-
-    <div class="news-section">
-      <p class="section-label">Experience</p>
-      <ul class="news-list" style="gap:0.4rem;">
-        <li><span class="news-date" style="min-width:11rem;">Mar 2024 &ndash; Present</span><span>Faculty Early Career Award (FECA) Fellow / Lecturer, ISTD Pillar, Singapore University of Technology and Design.</span></li>
-        <li><span class="news-date" style="min-width:11rem;">Oct 2021 &ndash; Dec 2023</span><span>Postdoctoral Researcher, Electrical and Computer Engineering, Carnegie Mellon University.</span></li>
-        <li><span class="news-date" style="min-width:11rem;">2017 &ndash; 2021</span><span>PhD Candidate, Information Systems Technology and Design, Singapore University of Technology and Design.</span></li>
-        <li><span class="news-date" style="min-width:11rem;">2012 &ndash; 2016</span><span>BSc. Mathematical Sciences, Nanyang Technological University, Singapore.</span></li>
-        <li><span class="news-date" style="min-width:11rem;">Jan &ndash; Jun 2015</span><span>Exchange Student, University of Bristol, United Kingdom.</span></li>
-        <li><span class="news-date" style="min-width:11rem;">Jun &ndash; Sep 2014</span><span>Intern, Future Urban Mobility Group, Singapore &ndash; MIT Alliance for Research and Technology (SMART), CREATE Research Center, Singapore.</span></li>
-        <li><span class="news-date" style="min-width:11rem;">Jun &ndash; Jul 2013</span><span>Intern, Data Analytics Department, Institute of Infocom Research (I2R), A*Star, Singapore.</span></li>
-        <li><span class="news-date" style="min-width:11rem;">Nov &ndash; Dec 2010</span><span>High School Intern, Fluid Dynamics Department, Institute of High Performance Computing (IHPC), A*Star, Singapore.</span></li>
-      </ul>
-    </div>
   </section>
 
   <!-- ═══ Publications ═══ -->
@@ -809,22 +778,22 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
       <li class="pub-item"><span class="pub-num">45.</span>  Baosheng Li, Qianlong Dang, Binquan Guo, Miao Du, Jiangtian Nie, Marie Siew, Jianhang Tang, Celimuge Wu and Zhu Han, &ldquo;<span class="pub-name"> OASIS: Toward Sustainable Space Intelligence with Energy-Aware Distributed AI in LEO Mega-Constellations </span>&rdquo;, in IEEE Internet of Things Magazine (<b>IoTMag</b>) 2026. </li>
 
      <li class="pub-item"><span class="pub-num">44.</span>  Kai Han, Marie Siew, Wenbin Gong, Symeon Chatzinotas, Qianyi Ren, &ldquo;<span class="pub-name"> CAET: Cyclic Asynchronous Evolution Topology Scheduling for LEO Satellite Optical Networks </span>&rdquo;, in Proc. Asia-Pacific Conference on Communications (<b>APCC</b>) 2026. </li>
-      <li class="pub-item"><span class="pub-num">43.</span> Hanqing Yang, Shiyu Chen, Narjes Nourzad, Marie Siew, Jingdi Chen, Carlee Joe-Wong &ldquo;<span class="pub-name">COOP^2: Defining, Observing, and Repairing Cooperation in LLM Multi-Agent Systems </span>&rdquo;, in Proc. Conference on Neural Information Processing Systems (<b>NeurIPS</b>) 2026. <a href="https://arxiv.org/abs/2603.00349">[Preprint]</a> </li>
+      <li class="pub-item"><span class="pub-num">43.</span> Hanqing Yang, Shiyu Chen, Narjes Nourzad, Marie Siew, Jingdi Chen, Carlee Joe-Wong &ldquo;<span class="pub-name">COOP^2: Defining, Observing, and Repairing Cooperation in LLM Multi-Agent Systems </span>&rdquo;, in Proc. Conference on Neural Information Processing Systems (<b>NeurIPS</b>) 2026. <a href="https://arxiv.org/abs/2603.00349">[Preprint]</a> <a href="https://happyeureka.github.io/coop2/">[Webpage]</a> </li>
 
       <li class="pub-item"><span class="pub-num">42.</span> Kai Han, Marie Siew, Lei Cheng, Tony Q. S. Quek and Wenbin Gong &ldquo;<span class="pub-name">An Optical Network Management Method for LEO Satellite Internet Based on Domain Autonomy</span>&rdquo;, in Proc. IEEE International Conference on Communication Technology (<b>ICCT</b>) 2026.</li> 
 
-      <li class="pub-item"><span class="pub-num">41.</span> Haoqing Jiang, Qichao Xu, Zhou Su, Marie Siew, Yihao Qi, Zehui Xiong &ldquo;<span class="pub-name">Incentivizing Efficient Zeroth-Order Federated Fine-Tuning of Generative AI in Satellite-UAV Cooperative Networks</span>&rdquo;, in Proc. International Conference on Wireless and Mobile Computing, Networking and Communications (<b>WiMob</b>) 2026. <span class="pub-award">Rising Star Paper Award!</span> </li>
+      <li class="pub-item"><span class="pub-num">41.</span> Haoqing Jiang, Qichao Xu, Zhou Su, Marie Siew, Yihao Qi, Zehui Xiong &ldquo;<span class="pub-name">Incentivizing Efficient Zeroth-Order Federated Fine-Tuning of Generative AI in Satellite-UAV Cooperative Networks</span>&rdquo;, in Proc. International Conference on Wireless and Mobile Computing, Networking and Communications (<b>WiMob</b>) 2026. <span class="pub-award">Rising Star Paper Award!</span> <a href="https://ieeexplore.ieee.org/document/11778067">[Link]</a> </li>
 
       <li class="pub-item"><span class="pub-num">40.</span> Qiqi Ren, Zhaoji Zhang, Ying Li, Marie Siew, and Zehui Xiong &ldquo;<span class="pub-name">Rate-Splitting Grant-Free Transmission for Uplink Coexistence in LEO Satellite Networks</span>&rdquo;, in Proc. Global Communications Conference (<b>GLOBECOM</b>) 2026.</li>
       <li class="pub-item"><span class="pub-num">39.</span> Qiulei Huang, Jiacheng Wang, Zehui Xiong, Chengwen Xing, Marie Siew, Nan Zhao, Sumei Sun &ldquo;<span class="pub-name">Energy-Efficient Near-Field Sensing for Secure Low-Altitude Networks: Does Mamba Deliver</span>&rdquo;, in Proc. Global Communications Conference (<b>GLOBECOM</b>) 2026.</li>
       <li class="pub-item"><span class="pub-num">38.</span> Haoran Zhang, Caina Figueiredo Pereira, Marie Siew, Xutong Liu, Carlee Joe-Wong, Rachid El-Azouzi, &ldquo;<span class="pub-name">FedSteer: Taming Extreme Gradient Staleness in Federated Learning with Corrective Projections and Caching</span>&rdquo;, in Proc. Conference on Uncertainty in Artificial Intelligence (<b>UAI</b>) 2026. <a href="https://arxiv.org/pdf/2606.10124">[Preprint]</a></li>
-      <li class="pub-item"><span class="pub-num">37.</span> Binquan Guo, Zhou Zhang*, Junfeng Zhai, Marie Siew*, Zehui Xiong, &ldquo;<span class="pub-name">Optimizing Virtual Network Embedding Utilization in Data Center Networks via Pattern Matching </span>&rdquo;, in Proc. IEEE International Symposium on Personal, Indoor and Mobile Radio Communication (<b>PIMRC</b>) 2026. </li>
-      <li class="pub-item"><span class="pub-num">36.</span> Yuxin Li, Guangyue Lu, Yinghui Ye, Liqin Shi, Zehui Xiong, Marie Siew, and Tony Q. S. Quek, &ldquo;<span class="pub-name">Phase-Assisted Modulation and Non-Coherent Detection for Ambient Backscatter Communication</span>&rdquo;, in Proc. IEEE International Symposium on Personal, Indoor and Mobile Radio Communication (<b>PIMRC</b>) 2026.</li>
+      <li class="pub-item"><span class="pub-num">37.</span> Binquan Guo, Zhou Zhang*, Junfeng Zhai, Marie Siew*, Zehui Xiong, &ldquo;<span class="pub-name">Optimizing Virtual Network Embedding Utilization in Data Center Networks via Pattern Matching </span>&rdquo;, in Proc. IEEE International Symposium on Personal, Indoor and Mobile Radio Communication (<b>PIMRC</b>) 2026. <a href="https://ieeexplore.ieee.org/document/11712014">[Link]</a> </li>
+      <li class="pub-item"><span class="pub-num">36.</span> Yuxin Li, Guangyue Lu, Yinghui Ye, Liqin Shi, Zehui Xiong, Marie Siew, and Tony Q. S. Quek, &ldquo;<span class="pub-name">Phase-Assisted Modulation and Non-Coherent Detection for Ambient Backscatter Communication</span>&rdquo;, in Proc. IEEE International Symposium on Personal, Indoor and Mobile Radio Communication (<b>PIMRC</b>) 2026. <a href="https://ieeexplore.ieee.org/document/11711830/">[Link]</a></li>
       <li class="pub-item"><span class="pub-num">35.</span> Yuxin Li, Guangyue Lu, Yinghui Ye, Zehui Xiong, Marie Siew, &ldquo;<span class="pub-name">Symbol Timing Offset Estimation for Ambient Backscatter Communication</span>&rdquo;, in IEEE Transactions on Vehicular Technology (<b>TVT</b>) 2026. <a href="https://ieeexplore.ieee.org/abstract/document/11534113">[Link]</a></li>
       <li class="pub-item"><span class="pub-num">34.</span> Qiqi Ren, Zhaoji Zhang, Ying Li, Guanghui Song, Marie Siew, Zehui Xiong, &ldquo;<span class="pub-name">Outage Analysis of Uplink Service Coexistence in LEO Satellite Networks With Rate-Splitting Grant-Free Transmission</span>&rdquo;, IEEE Transactions on Wireless Communication (<b>TWC</b>) 2026. <a href="https://ieeexplore.ieee.org/abstract/document/11540409/">[Link]</a></li>
       <li class="pub-item"><span class="pub-num">33.</span> Yuxin Li, Guangyue Lu, Yinghui Ye, Zehui Xiong, Marie Siew, Liqin Shi, and Xuli Gao, &ldquo;<span class="pub-name">Timing Synchronization and Symbol Detection in Ambient Backscatter Communication</span>&rdquo;, in IEEE Transactions on Wireless Communications (<b>TWC</b>) 2026. <a href="https://ieeexplore.ieee.org/abstract/document/11456334/">[Link]</a></li>
       <li class="pub-item"><span class="pub-num">32.</span> Baosheng Li, Weifeng Gao, Xiumei Deng, Jin Xie, Zehui Xiong, Marie Siew, Binquan Guo, Shiwen Mao, Zhu Han, &ldquo;<span class="pub-name">Decentralized Federated Learning over Time-Varying and Heterogeneous Mobile Computing Networks</span>&rdquo;, in IEEE Transactions on Mobile Computing (<b>TMC</b>) 2025. <a href="https://ieeexplore.ieee.org/document/11271539">[Link]</a></li>
-      <li class="pub-item"><span class="pub-num">31.</span> Avirup Das, Marie Siew, Xiaoxi Zhang, and David Yau, &ldquo;<span class="pub-name">Fairness-aware Adaptive Throughput Optimization for 5G Wireless Networks</span>&rdquo;, in Proc. IEEE Wireless Communications and Networking Conference (<b>WCNC</b>), Kuala Lumpur, Apr 2026.</li>
+      <li class="pub-item"><span class="pub-num">31.</span> Avirup Das, Marie Siew, Xiaoxi Zhang, and David Yau, &ldquo;<span class="pub-name">Fairness-aware Adaptive Throughput Optimization for 5G Wireless Networks</span>&rdquo;, in Proc. IEEE Wireless Communications and Networking Conference (<b>WCNC</b>), Kuala Lumpur, Apr 2026. <a href="https://ieeexplore.ieee.org/abstract/document/11555494/">[Link]</a></li>
     </ol>
 
     <div class="pub-year-heading">2025</div>
@@ -880,6 +849,66 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
     <ol class="pub-list">
       <li class="pub-item"><span class="pub-num">1.</span> Lingxiang Li, Marie Siew, and Tony Q. S. Quek, &ldquo;<span class="pub-name">Learning-Based Pricing for Privacy-Preserving Job Offloading in Mobile Edge Computing</span>&rdquo;, in Proc. IEEE International Conference on Acoustics, Speech and Signal Processing (<b>ICASSP</b>), Brighton, UK, May 2019. <a href="https://ieeexplore.ieee.org/document/8682862">[Link]</a></li>
     </ol>
+
+    <hr class="divider" style="margin-top:2.5rem;">
+
+    <div class="news-section">
+      <p class="section-label">Code &amp; Resources</p>
+      <ul class="news-list" style="gap:0.4rem;">
+        <li><a href="https://github.com/13RENDA/Mcrafter_LLM_Agent">AI Agent Communication &amp; Cooperation for Multi-Agent Crafter</a></li>
+        <li><a href="https://github.com/Researcher-MMFL/MMFL-OptimalSampling/tree/main">Optimal Sampling for Multiple Model Federated Learning.</a></li>
+        <li><a href="https://github.com/ShikhSh/MultiUser-FIRE">Failure-adaptive RL for Edge Computing Migrations.</a></li>
+        <li><a href="https://github.com/HappyEureka/LLM_digital_twin">LLM-based digital twin - for human in the loop HVAC feedback</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══ Awards and Grants ═══ -->
+  <section class="page" id="page-awards" hidden>
+    <div class="news-section">
+      <p class="section-label">Honours &amp; Awards</p>
+      <ul class="news-list" style="gap:0.4rem;">
+        <li>Rising Star Paper Award, IEEE International Conference on Wireless and Mobile Computing, Networking and Communications (WiMob) 2026.</li>
+        <li>Best Student Paper Award, AAAI Machine Learning for Wireless Communication and Networks (ML4Wireless) Workshop, 2026.</li>
+        <li>First Place, Multi-Agents Track, LLM Agents MOOC Hackathon hosted by Berkeley RDI, 2025.</li>
+        <li>Best Poster Award, IEEE International Conference on Distributed Computing Systems (ICDCS), 2024.</li>
+        <li>Early Career Award, Singapore Ministry of Education (MOE) Teaching and Academic Research Talent (START) Scheme, 2024.</li>
+        <li>Best Poster Award, IEEE/ACM International Conference on Information Processing in Sensor Networks (IPSN), held at CPS-IoT Week, 2023.</li>
+        <li>SUTD Presidential Postdoctoral Fellowship (PPF), under the Singapore MOE START Scheme, 2021&ndash;2023.</li>
+        <li>A*Star Computing and Information Science Scholarship (ACIS), 2019&ndash;2020.</li>
+        <li>A*Star Graduate Scholarship, 2017&ndash;2019.</li>
+        <li>Dean&rsquo;s List &ndash; School of Physical and Mathematical Sciences, NTU, AY 2013/2014.</li>
+        <li>A*Star Chairman&rsquo;s Honours List, 2014.</li>
+        <li>NTU President Research Scholar, as part of the URECA Research Programme, 2014.</li>
+        <li>SMURF: Singapore&ndash;MIT Undergraduate Research Fellowship, as part of an internship at SMART, CREATE, Singapore, 2014.</li>
+        <li>A*STAR Undergraduate Scholarship, 2012&ndash;2016.</li>
+        <li>NTU CN Yang Scholars&rsquo; Programme, 2012&ndash;2016.</li>
+      </ul>
+    </div>
+
+    <hr class="divider" style="margin-top:2.5rem;">
+
+    <div class="news-section">
+      <p class="section-label">Honours &amp; Awards (Mentored Students)</p>
+      <ul class="news-list" style="gap:0.4rem;">
+        <li>Bronze Award, IEEE 6G Summit Singapore&rsquo;s Student Thesis Pitch Competition, to Nan Li, 2026.</li>
+        <li>Entrepreneurship Capstone Team Bungus: Finalist at Singapore MIT15K competition, 2025.</li>
+        <li>Entrepreneurship Capstone Team Fitback: 1st Place, Design AI Award, InspireCon 2025.</li>
+        <li>Entrepreneurship Capstone Teams Fitback (Untradox) and KagaMe: Featured groups for InspireCon 2025.</li>
+      </ul>
+    </div>
+
+    <hr class="divider" style="margin-top:2.5rem;">
+
+    <div class="news-section">
+      <p class="section-label">Research Projects</p>
+      <ul class="news-list">
+        <li><span class="news-date">2026&ndash;2029</span><span>Task PI, IAF-ICP, SUTD-MediaTek Joint Laboratory, &ldquo;Towards Carbon-Aware Computing and Learning in Wireless Networks: Optimization, and Algorithms, and Analysis&rdquo;.</span></li>
+        <li><span class="news-date">2026&ndash;2029</span><span>Task Co-PI, IAF-ICP, SUTD-MediaTek Joint Laboratory, &ldquo;Towards Deployment of Large Language Models in Telecommunication Networks: Accuracy, Speed, Efficiency&rdquo;.</span></li>
+        <li><span class="news-date">2025&ndash;2026</span><span>PI, Temasek Laboratories TL@SUTD Seed Grant, &ldquo;Decentralized Federated ML at Scale: Analysis, Design and Evaluation&rdquo;. SGD&nbsp;$200,000.</span></li>
+
+      </ul>
+    </div>
   </section>
 
   <!-- ═══ Teaching ═══ -->
@@ -917,19 +946,19 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
     <div class="exp-section">
       <h2>Conference / Workshop Organization</h2>
       <ul class="news-list">
-        <li><span>TPC Co-Chair, Workshop on Advanced Array Signal Processing and Parameter Estimation for Space-Air-Ground-Ocean Integrated Networks (SAGOINs), ICAIT 2026. <a href="https://www.icait.org/workshopII.html">[Call for papers!]</a> </span> </li>
-        <li><span>TPC Co-Chair, Ubiquitous Connectivity for Agentic and Physical AI (Con4AP) Workshop, UbiComp / ISWC 2026. <a href="https://con4ap.github.io/">[Call for papers]</a></span></li>
-        <li>Track Chair, Workshop on Electronics Communication Engineering (WECE) 2026.</li>
-        <li>Publication Chair, IEEE TrustCom 2025.</li>
-        <li>Publication Chair, IEEE BigDataSE 2025.</li>
-        <li>TPC Co-Chair, Workshop on the Economics of Fog, Edge and Cloud Computing (ECOFEC), IEEE SECON 2022.</li>
+        <li><span>TPC Co-Chair, <span class="service-title">Workshop on Advanced Array Signal Processing and Parameter Estimation for Space-Air-Ground-Ocean Integrated Networks (SAGOINs), ICAIT 2026</span>. <a href="https://www.icait.org/workshopII.html">[Call for papers!]</a> </span> </li>
+        <li><span>TPC Co-Chair, <span class="service-title">Ubiquitous Connectivity for Agentic and Physical AI (Con4AP) Workshop, UbiComp / ISWC 2026</span>. <a href="https://con4ap.github.io/">[Call for papers]</a></span></li>
+        <li>Track Chair, <span class="service-title">Workshop on Electronics Communication Engineering (WECE) 2026</span>.</li>
+        <li>Publication Chair, <span class="service-title">IEEE TrustCom 2025</span>.</li>
+        <li>Publication Chair, <span class="service-title">IEEE BigDataSE 2025</span>.</li>
+        <li>TPC Co-Chair, <span class="service-title">Workshop on the Economics of Fog, Edge and Cloud Computing (ECOFEC), IEEE SECON 2022</span>.</li>
       </ul>
     </div>
 
     <div class="exp-section">
       <h2>Panelist</h2>
       <ul class="news-list">
-        <li>N2 Women Event, ACM Mobihoc 2023: &ldquo;Charting your Academic Journey: Wisdom from Women in Research&rdquo;.</li>
+        <li><span class="service-title">N2 Women Event, ACM Mobihoc 2023</span>: &ldquo;Charting your Academic Journey: Wisdom from Women in Research&rdquo;.</li>
       </ul>
     </div>
 
@@ -945,28 +974,28 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
     <div class="exp-section">
       <h2>Judge</h2>
       <ul class="news-list">
-        <li>SUTD What the Hack Hackathon 2024.</li>
+        <li><span class="service-title">SUTD What the Hack Hackathon</span> 2024.</li>
       </ul>
     </div>
 
     <div class="exp-section">
       <h2>Session Chair</h2>
       <ul class="news-list">
-        <li>IEEE GLOBECOM 2025, Session on Open RAN and Resource Allocation.</li>
-        <li>IEEE CISS 2023, Session on Networks III.</li>
+        <li><span class="service-title">IEEE GLOBECOM 2025</span>, Session on Open RAN and Resource Allocation.</li>
+        <li><span class="service-title">IEEE CISS 2023</span>, Session on Networks III.</li>
       </ul>
     </div>
 
     <div class="exp-section">
       <h2>Technical Program Committee (TPC) Member</h2>
       <ul class="news-list">
-        <li><span class="news-date">2027</span> <span>IEEE INFOCOM 2027, WiOpt 2027.</span></li>
-        <li><span class="news-date">2026</span> <span>WiOpt 2026, IEEE MASS 2026, IEEE VTS APWCS 2026, IEEE ICCT 2026, ACM SIGMETRICS 2026 Student Research Competition, AutoSys Workshop at MobiSys 2026, NetCompute Workshop at IEEE INFOCOM 2026.</span></li>
-        <li><span class="news-date">2025</span> <span>IEEE MASS 2025, WiOpt 2025, ACM/SIGAPP SAC 2025.</span></li>
-        <li><span class="news-date">2024</span> <span>WiOpt 2024, IEEE MASS 2024, IEEE Cloud Summit 2024, CISSE 2024, SLICE Workshop at IEEE MASS 2024.</span></li>
-        <li><span class="news-date">2023</span> <span>WiOpt 2023.</span></li>
-        <li><span class="news-date">2022</span> <span>CrossFL Workshop at MLSys 2022.</span></li>
-        <li><span class="news-date">2021</span> <span>ACM MobiCom 2021 Posters/Student Research Competition.</span></li>
+        <li><span class="news-date">2027</span> <span><span class="service-title">IEEE INFOCOM 2027</span>, <span class="service-title">WiOpt 2027</span>.</span></li>
+        <li><span class="news-date">2026</span> <span><span class="service-title">WiOpt 2026</span>, <span class="service-title">IEEE MASS 2026</span>, <span class="service-title">IEEE VTS APWCS 2026</span>, <span class="service-title">IEEE ICCT 2026</span>, <span class="service-title">ACM SIGMETRICS 2026 Student Research Competition</span>, <span class="service-title">AutoSys Workshop at MobiSys 2026</span>, <span class="service-title">NetCompute Workshop at IEEE INFOCOM 2026</span>.</span></li>
+        <li><span class="news-date">2025</span> <span><span class="service-title">IEEE MASS 2025</span>, <span class="service-title">WiOpt 2025</span>, <span class="service-title">ACM/SIGAPP SAC 2025</span>.</span></li>
+        <li><span class="news-date">2024</span> <span><span class="service-title">WiOpt 2024</span>, <span class="service-title">IEEE MASS 2024</span>, <span class="service-title">IEEE Cloud Summit 2024</span>, <span class="service-title">CISSE 2024</span>, <span class="service-title">SLICE Workshop at IEEE MASS 2024</span>.</span></li>
+        <li><span class="news-date">2023</span> <span><span class="service-title">WiOpt 2023</span>.</span></li>
+        <li><span class="news-date">2022</span> <span><span class="service-title">CrossFL Workshop at MLSys 2022</span>.</span></li>
+        <li><span class="news-date">2021</span> <span><span class="service-title">ACM MobiCom 2021 Posters/Student Research Competition</span>.</span></li>
       </ul>
     </div>
 
@@ -993,15 +1022,15 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
     <div class="exp-section">
       <h2>Invited Talks</h2>
       <ul class="news-list">
-        <li><span class="news-date">Sep 2026</span> <span>SUTD ESD Pillar.</span></li>
-        <li><span class="news-date">Aug 2026</span> <span>CWI Amsterdam.</span></li>
-        <li><span class="news-date">Aug 2026</span> <span>SUTD ISTD Pillar.</span></li>
-        <li><span class="news-date">Jun 2026</span> <span>Beijing University of Posts and Telecommunications, China (Online).</span></li>
-        <li><span class="news-date">Apr 2026</span> <span>Lorong AI, Singapore.</span></li>
-        <li><span class="news-date">May 2025</span> <span>Beijing Jiaotong University, China.</span></li>
-        <li><span class="news-date">May 2025</span> <span>Beijing Institute of Technology, China.</span></li>
-        <li><span class="news-date">Apr 2025</span> <span>Harbin Institute of Technology, Shenzhen, Low-Latency Sensing, Communications, and Intelligence Group (Online).</span></li>
-        <li><span class="news-date">May 2024</span> <span>Hong Kong Metropolitan University, Intelligent Communications and Ubiquitous Connectivity (ICUC) Laboratory.</span></li>
+        <li><span class="news-date">Sep 2026</span> <span><span class="service-title">SUTD ESD Pillar</span>.</span></li>
+        <li><span class="news-date">Aug 2026</span> <span><span class="service-title">CWI Amsterdam</span>: <em>&ldquo;Fair Concurrent Training of Multiple Models in Privacy-Preserving Settings&rdquo;</em>.</span></li>
+        <li><span class="news-date">Aug 2026</span> <span><span class="service-title">SUTD ISTD Pillar</span>.</span></li>
+        <li><span class="news-date">Jun 2026</span> <span><span class="service-title">Beijing University of Posts and Telecommunications, China (Online)</span>: <em>&ldquo;Fair Concurrent Training of Multiple Models in Privacy-Preserving Settings&rdquo;</em>.</span></li>
+        <li><span class="news-date">Apr 2026</span> <span><span class="service-title">Lorong AI, Singapore</span>: <em>&ldquo;Fair Concurrent Training of Multiple Models in Privacy-Preserving Settings&rdquo;</em>.</span></li>
+        <li><span class="news-date">May 2025</span> <span><span class="service-title">Beijing Jiaotong University, China</span>: <em>&ldquo;Harnessing Distributed Intelligence in Smart Cities: Multiple Model Federated Learning and Multi-LLM Agents&rdquo;</em>.</span></li>
+        <li><span class="news-date">May 2025</span> <span><span class="service-title">Beijing Institute of Technology, China</span>: <em>&ldquo;Harnessing Distributed Intelligence in Smart Cities: Multiple Model Federated Learning and Multi-LLM Agents&rdquo;</em>.</span></li>
+        <li><span class="news-date">Apr 2025</span> <span><span class="service-title">Harbin Institute of Technology, Shenzhen, Low-Latency Sensing, Communications, and Intelligence Group (Online)</span>: <em>&ldquo;Harnessing Distributed Intelligence in Smart Cities&rdquo;</em>.</span></li>
+        <li><span class="news-date">May 2024</span> <span><span class="service-title">Hong Kong Metropolitan University, Intelligent Communications and Ubiquitous Connectivity (ICUC) Laboratory</span>: <em>&ldquo;Multiple-Model Federated Learning, and LLM-based Digital Twins for CPS-IoT&rdquo;</em>.</span></li>
       </ul>
     </div>
   </section>
@@ -1011,26 +1040,26 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
     <h1 class="page-title">Group</h1>
 
     <div class="exp-section">
-      <h2>Connectivity & Communications, AI, and Responsible Technologies Lab</h2>
+      <h2>Distributed And Networked Intelligence (DANNI) Lab</h2>
       <ul class="group-list">
-        <li><div class="group-name"><a href="https://wilixx.github.io/">Dr Binquan Guo</a></div><div class="group-detail">Postdoctoral Researcher, June 2026 - Present </div></li>
-        <li><div class="group-name">Dr Xing Chang </div><div class="group-detail">Postdoctoral Researcher, Aug 2026 - Present</div></li>
-        <li><div class="group-name"><a href="https://ieeexplore.ieee.org/author/713390430220191">Tianqi Zong</a></div><div class="group-detail">PhD Student, Feb 2025 - Present. Co-advised with Prof Binbin Chen and Prof Zehui Xiong.</div></li>
-        <li><div class="group-name">Nan Li</div><div class="group-detail">PhD Student, Feb 2025 - Present. Co-advised with Prof Binbin Chen and Prof Zehui Xiong.</div></li>
+        <li><div class="group-name"><a href="https://wilixx.github.io/">Dr Binquan Guo</a></div><div class="group-detail"><span class="group-role">Postdoctoral Researcher</span><span class="group-date">June 2026 - Present</span></div></li>
+        <li><div class="group-name">Dr Xing Chang </div><div class="group-detail"><span class="group-role">Postdoctoral Researcher</span><span class="group-date">Aug 2026 - Present</span></div></li>
+        <li><div class="group-name"><a href="https://ieeexplore.ieee.org/author/713390430220191">Tianqi Zong</a></div><div class="group-detail"><span class="group-role">PhD Student</span><span class="group-date">Feb 2025 - Present</span><span class="group-extra">Co-advised with Prof Binbin Chen and Prof Zehui Xiong.</span></div></li>
+        <li><div class="group-name">Nan Li</div><div class="group-detail"><span class="group-role">PhD Student</span><span class="group-date">Feb 2025 - Present</span><span class="group-extra">Co-advised with Prof Binbin Chen and Prof Zehui Xiong.</span></div></li>
         
-        <li><div class="group-name">Yanan Liang</div><div class="group-detail">Visiting PhD Student from Beijing Jiaotong University, Oct 2026 - Present</div></li>
-        <li><div class="group-name">Jiayi Cui </div><div class="group-detail">Visiting PhD Student from BUPT, Oct 2026 - Present</div></li>
-        <li><div class="group-name">Xingmin Feng </div><div class="group-detail">Visiting PhD Student from Xidian University, Oct 2026 - Present</div></li>
+        <li><div class="group-name">Yanan Liang</div><div class="group-detail"><span class="group-role">Visiting PhD Student</span><span class="group-affiliation">from Beijing Jiaotong University</span><span class="group-date">Oct 2026 - Present</span></div></li>
+        <li><div class="group-name">Jiayi Cui </div><div class="group-detail"><span class="group-role">Visiting PhD Student</span><span class="group-affiliation">from BUPT</span><span class="group-date">Oct 2026 - Present</span></div></li>
+        <li><div class="group-name">Xingmin Feng </div><div class="group-detail"><span class="group-role">Visiting PhD Student</span><span class="group-affiliation">from Xidian University</span><span class="group-date">Oct 2026 - Present</span></div></li>
 
-        <li><div class="group-name">Nanjing Yu</div><div class="group-detail">Visiting PhD Student from Shenzhen University, Sep 2026 - Present</div></li>
+        <li><div class="group-name">Nanjing Yu</div><div class="group-detail"><span class="group-role">Visiting PhD Student</span><span class="group-affiliation">from Shenzhen University</span><span class="group-date">Sep 2026 - Present</span></div></li>
 
-        <li><div class="group-name">Xufei Ding</div><div class="group-detail">Visiting PhD Student from Hohai University, Sep 2026 - Present</div></li>
-        <li><div class="group-name"><a href="https://www.linkedin.com/in/xinyue-l-30331b370/">Xinyue Liao</a></div><div class="group-detail">Visiting PhD Student from BUPT, Sep 2026 - Present</div></li>
-        <li><div class="group-name">Qiankun Zheng</div><div class="group-detail">Visiting PhD Student from XUPT, Aug 2026 - Present</div></li>
+        <li><div class="group-name">Xufei Ding</div><div class="group-detail"><span class="group-role">Visiting PhD Student</span><span class="group-affiliation">from Hohai University</span><span class="group-date">Sep 2026 - Present</span></div></li>
+        <li><div class="group-name"><a href="https://www.linkedin.com/in/xinyue-l-30331b370/">Xinyue Liao</a></div><div class="group-detail"><span class="group-role">Visiting PhD Student</span><span class="group-affiliation">from BUPT</span><span class="group-date">Sep 2026 - Present</span></div></li>
+        <li><div class="group-name">Qiankun Zheng</div><div class="group-detail"><span class="group-role">Visiting PhD Student</span><span class="group-affiliation">from XUPT</span><span class="group-date">Aug 2026 - Present</span></div></li>
 
-        <li><div class="group-name">Haoqing Jiang</div><div class="group-detail">Visiting PhD Student from Shanghai University, Feb 2026 - Present</div></li>
+        <li><div class="group-name">Haoqing Jiang</div><div class="group-detail"><span class="group-role">Visiting PhD Student</span><span class="group-affiliation">from Shanghai University</span><span class="group-date">Feb 2026 - Present</span></div></li>
 
-<li><div class="group-name"><a href="https://windjammer6.github.io/portfolio/" target="_blank">Goh Jet Wei</a></div><div class="group-detail">Undergraduate Student, UROP, SHARP-UROP. May 2024 - Present.</div></li>
+<li><div class="group-name"><a href="https://windjammer6.github.io/portfolio/" target="_blank">Goh Jet Wei</a></div><div class="group-detail"><span class="group-role">Undergraduate Student, UROP, SHARP-UROP</span><span class="group-date">May 2024 - Present</span></div></li>
 
       </ul>
     </div>
@@ -1038,8 +1067,8 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
     <div class="exp-section">
   <h2>Academic Visitors</h2>
   <ul class="group-list">
-    <li><div class="group-name">Prof Liu Song</div><div class="group-detail">Visiting Professor from Tangshan University, July - Dec 2026.</div></li>
-        <li><div class="group-name">Prof Tang Wanwei</div><div class="group-detail">Visiting Professor from Tangshan University, July - Dec 2026.</div></li>
+    <li><div class="group-name">Prof Liu Song</div><div class="group-detail"><span class="group-role">Visiting Professor</span><span class="group-affiliation">from Tangshan University</span><span class="group-date">July - Dec 2026</span></div></li>
+        <li><div class="group-name">Prof Tang Wanwei</div><div class="group-detail"><span class="group-role">Visiting Professor</span><span class="group-affiliation">from Tangshan University</span><span class="group-date">July - Dec 2026</span></div></li>
 
 
   </ul>
@@ -1048,44 +1077,44 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
     <div class="exp-section">
       <h2>Alumni</h2>
       <ul class="group-list">
-   <li><div class="group-name">Yuxin Li</div><div class="group-detail">Visiting PhD Student from XUPT, Dec 2025 - Dec 2026. Incoming Lecturer at Xi'an University of Posts and Telecommunications.</div></li>
+   <li><div class="group-name">Yuxin Li</div><div class="group-detail"><span class="group-role">Visiting PhD Student</span><span class="group-affiliation">from XUPT</span><span class="group-date">Dec 2025 - Dec 2026</span><span class="group-extra">Incoming Lecturer at Xi'an University of Posts and Telecommunications.</span></div></li>
 
-      <li><div class="group-name">Qiqi Ren</div><div class="group-detail">Visiting PhD Student from Xidian University, Oct 2025 - Sep 2026.</div></li>
+      <li><div class="group-name">Qiqi Ren</div><div class="group-detail"><span class="group-role">Visiting PhD Student</span><span class="group-affiliation">from Xidian University</span><span class="group-date">Oct 2025 - Sep 2026</span></div></li>
 
-        <li><div class="group-name">Yutian Yang</div><div class="group-detail">Visiting PhD Student from BUPT, Sep 2025 - Aug 2026</div></li>
-        <li><div class="group-name"><a href="https://scholar.google.com/citations?user=ZYDxZFoAAAAJ&hl=en" target="_blank">Qiulei Huang</a></div><div class="group-detail">Visiting PhD Student from Dalian University of Technology, Sep 2025 - Aug 2026</div></li>
+        <li><div class="group-name">Yutian Yang</div><div class="group-detail"><span class="group-role">Visiting PhD Student</span><span class="group-affiliation">from BUPT</span><span class="group-date">Sep 2025 - Aug 2026</span></div></li>
+        <li><div class="group-name"><a href="https://scholar.google.com/citations?user=ZYDxZFoAAAAJ&hl=en" target="_blank">Qiulei Huang</a></div><div class="group-detail"><span class="group-role">Visiting PhD Student</span><span class="group-affiliation">from Dalian University of Technology</span><span class="group-date">Sep 2025 - Aug 2026</span></div></li>
 
-        <li><div class="group-name">Shiran Sun</div><div class="group-detail">Visiting PhD Student from BUPT, Dec 2025 - June 2026</div></li>
-<li><div class="group-name"><a href="https://ieeexplore.ieee.org/author/37085992848" target="_blank">Xinran Zhang</a></div><div class="group-detail">Remote Intern and Visiting PhD Student from BUPT, Mar 2025 - Mar 2026</div></li>
-<li><div class="group-name"><a href="https://scholar.google.com/citations?view_op=list_works&hl=zh-CN&hl=zh-CN&user=QPoSieMAAAAJ" target="_blank">Yu Yan</a></div><div class="group-detail">Visiting PhD Student from Beijing Jiaotong University, Feb 2025 - Jan 2026</div></li>
+        <li><div class="group-name">Shiran Sun</div><div class="group-detail"><span class="group-role">Visiting PhD Student</span><span class="group-affiliation">from BUPT</span><span class="group-date">Dec 2025 - June 2026</span></div></li>
+<li><div class="group-name"><a href="https://ieeexplore.ieee.org/author/37085992848" target="_blank">Xinran Zhang</a></div><div class="group-detail"><span class="group-role">Remote Intern and Visiting PhD Student</span><span class="group-affiliation">from BUPT</span><span class="group-date">Mar 2025 - Mar 2026</span></div></li>
+<li><div class="group-name"><a href="https://scholar.google.com/citations?view_op=list_works&hl=zh-CN&hl=zh-CN&user=QPoSieMAAAAJ" target="_blank">Yu Yan</a></div><div class="group-detail"><span class="group-role">Visiting PhD Student</span><span class="group-affiliation">from Beijing Jiaotong University</span><span class="group-date">Feb 2025 - Jan 2026</span></div></li>
 
-        <li><div class="group-name">Wen Wen</div><div class="group-detail">Visiting PhD Student from BUPT, Aug 2025 - Jan 2026</div></li>
-<li><div class="group-name">Jiajia Zhou</div><div class="group-detail">Visiting PhD Student from Northwestern Polytechnical University, Jul 2025 - Dec 2025</div></li>
-<li><div class="group-name"><a href="https://scholar.google.com/citations?user=BN5gda8AAAAJ&hl=zh-CN" target="_blank">Boxuan Xie</a></div><div class="group-detail">Visiting PhD Student from Aalto University, Jun 2025 - Nov 2025</div></li>
-<li><div class="group-name"><a href="https://wilixx.github.io/" target="_blank">Binquan Guo</a></div><div class="group-detail">Visiting PhD Student from Xidian University, Jun 2025 - Aug 2025. Joined our group as a Postdoctoral Researcher.</div></li>
+        <li><div class="group-name">Wen Wen</div><div class="group-detail"><span class="group-role">Visiting PhD Student</span><span class="group-affiliation">from BUPT</span><span class="group-date">Aug 2025 - Jan 2026</span></div></li>
+<li><div class="group-name">Jiajia Zhou</div><div class="group-detail"><span class="group-role">Visiting PhD Student</span><span class="group-affiliation">from Northwestern Polytechnical University</span><span class="group-date">Jul 2025 - Dec 2025</span></div></li>
+<li><div class="group-name"><a href="https://scholar.google.com/citations?user=BN5gda8AAAAJ&hl=zh-CN" target="_blank">Boxuan Xie</a></div><div class="group-detail"><span class="group-role">Visiting PhD Student</span><span class="group-affiliation">from Aalto University</span><span class="group-date">Jun 2025 - Nov 2025</span></div></li>
+<li><div class="group-name"><a href="https://wilixx.github.io/" target="_blank">Binquan Guo</a></div><div class="group-detail"><span class="group-role">Visiting PhD Student</span><span class="group-affiliation">from Xidian University</span><span class="group-date">Jun 2025 - Aug 2025</span><span class="group-extra">Joined our group as a Postdoctoral Researcher.</span></div></li>
 
-<li><div class="group-name"><a href="https://scholar.google.com/citations?user=SSUyUtEAAAAJ&hl=zh-CN" target="_blank">Ruide Cao</a></div><div class="group-detail">Visiting Master's Student from SUSTech, Dec 2024 - Apr 2025. Now PhD Student at UC Riverside.</div></li>
+<li><div class="group-name"><a href="https://scholar.google.com/citations?user=SSUyUtEAAAAJ&hl=zh-CN" target="_blank">Ruide Cao</a></div><div class="group-detail"><span class="group-role">Visiting Master's Student</span><span class="group-affiliation">from SUSTech</span><span class="group-date">Dec 2024 - Apr 2025</span><span class="group-extra">Now PhD Student at UC Riverside.</span></div></li>
 
-       <li><div class="group-name">Skylar Looi Yuxin</div><div class="group-detail">UROP Undergraduate Student, Jan 2026 - Present</div></li>
+       <li><div class="group-name">Skylar Looi Yuxin</div><div class="group-detail"><span class="group-role">UROP Undergraduate Student</span><span class="group-date">Jan 2026 - Present</span></div></li>
 
-<li><div class="group-name"><a href="https://akhilamokkapati.github.io/" target="_blank">Akhila Mokkapati</a></div><div class="group-detail">UROP Undergraduate Student, Jan 2026 - Present</div></li>
+<li><div class="group-name"><a href="https://akhilamokkapati.github.io/" target="_blank">Akhila Mokkapati</a></div><div class="group-detail"><span class="group-role">UROP Undergraduate Student</span><span class="group-date">Jan 2026 - Present</span></div></li>
 
-<li><div class="group-name">Lucas Liew</div><div class="group-detail">UROP Undergraduate Student, Sep 2025 - Present</div></li>
+<li><div class="group-name">Lucas Liew</div><div class="group-detail"><span class="group-role">UROP Undergraduate Student</span><span class="group-date">Sep 2025 - Present</span></div></li>
 
-<li><div class="group-name"><a href="https://ngzhankang.github.io/" target="_blank">Ng Zhan Kang</a> </div><div class="group-detail">UROP Undergraduate Student, Jan 2025 - Present</div></li>
+<li><div class="group-name"><a href="https://ngzhankang.github.io/" target="_blank">Ng Zhan Kang</a> </div><div class="group-detail"><span class="group-role">UROP Undergraduate Student</span><span class="group-date">Jan 2025 - Present</span></div></li>
 
-        <li><div class="group-name"><a href="https://www.alvinnws.com/" target="_blank">Alvin Ng Wei Sing</a></div><div class="group-detail">UROP Undergraduate Student, Feb 2025 - Sep 2025. </div></li>
+        <li><div class="group-name"><a href="https://www.alvinnws.com/" target="_blank">Alvin Ng Wei Sing</a></div><div class="group-detail"><span class="group-role">UROP Undergraduate Student</span><span class="group-date">Feb 2025 - Sep 2025</span></div></li>
 
-<li><div class="group-name">Kamaraj Shreeaditi</div><div class="group-detail">UROP Undergraduate Student, Feb 2025 - Sep 2025.</div></li>
-<li><div class="group-name"><a href="https://sg.linkedin.com/in/adikum" target="_blank">Aditya Kumar</a></div><div class="group-detail">UROP Undergraduate Student, SUTD DAI, May 2024 - Apr 2025. Now AI Engineer at GetSolar.</div></li>
+<li><div class="group-name">Kamaraj Shreeaditi</div><div class="group-detail"><span class="group-role">UROP Undergraduate Student</span><span class="group-date">Feb 2025 - Sep 2025</span></div></li>
+<li><div class="group-name"><a href="https://sg.linkedin.com/in/adikum" target="_blank">Aditya Kumar</a></div><div class="group-detail"><span class="group-role">UROP Undergraduate Student, SUTD DAI</span><span class="group-date">May 2024 - Apr 2025</span><span class="group-extra">Now AI Engineer at GetSolar.</span></div></li>
 
-<li><div class="group-name"><a href="https://sg.linkedin.com/in/wai-shun-lee" target="_blank">Lee Wai Shun</a></div><div class="group-detail">SUTD CSD Alumnus, May 2024 - Apr 2025. Now at Citibank.</div></li>
+<li><div class="group-name"><a href="https://sg.linkedin.com/in/wai-shun-lee" target="_blank">Lee Wai Shun</a></div><div class="group-detail"><span class="group-role">SUTD CSD Alumnus</span><span class="group-date">May 2024 - Apr 2025</span><span class="group-extra">Now at Citibank.</span></div></li>
 
-<li><div class="group-name"><a href="https://sg.linkedin.com/in/kripashree-s" target="_blank">Kripashree Suryaprakash</a></div><div class="group-detail">UROP Undergraduate Student, SUTD ISTD, Sep 2024 - Dec 2024</div></li>
+<li><div class="group-name"><a href="https://sg.linkedin.com/in/kripashree-s" target="_blank">Kripashree Suryaprakash</a></div><div class="group-detail"><span class="group-role">UROP Undergraduate Student, SUTD ISTD</span><span class="group-date">Sep 2024 - Dec 2024</span></div></li>
 
-<li><div class="group-name">Jarl Dang</div><div class="group-detail">iUROP Exchange Student at SUTD, Sep 2024 - Dec 2024</div></li>
+<li><div class="group-name">Jarl Dang</div><div class="group-detail"><span class="group-role">iUROP Exchange Student at SUTD</span><span class="group-date">Sep 2024 - Dec 2024</span></div></li>
 
-<li><div class="group-name">Amaia Lagarde Teixido</div><div class="group-detail">iUROP Exchange Student at SUTD, Sep 2024 - Dec 2024</div></li>
+<li><div class="group-name">Amaia Lagarde Teixido</div><div class="group-detail"><span class="group-role">iUROP Exchange Student at SUTD</span><span class="group-date">Sep 2024 - Dec 2024</span></div></li>
       </ul>
     </div>
 
@@ -1093,28 +1122,34 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
   <h2>Past Mentees</h2>
   <ul class="group-list">
 
-    <li><div class="group-name"><a href="https://scholar.google.com/citations?hl=en&user=HnhN3tYAAAAJ" target="_blank">Hanqing Yang</a></div><div class="group-detail">PhD Student, CMU ECE, Sep 2023 - Dec 2025. External Collaborator.</div></li>
+    <li><div class="group-name"><a href="https://scholar.google.com/citations?hl=en&user=HnhN3tYAAAAJ" target="_blank">Hanqing Yang</a></div><div class="group-detail"><span class="group-role">PhD Student, CMU ECE</span><span class="group-date">Sep 2023 - Dec 2025</span><span class="group-extra">External Collaborator.</span></div></li>
 
-    <li><div class="group-name"><a href="https://haoran-zh.github.io/" target="_blank">Haoran Zhang</a></div><div class="group-detail">Master's Student, CMU ECE, Jan 2024 - Oct 2025. External Collaborator. Now PhD Student at UT Austin.</div></li>
+    <li><div class="group-name"><a href="https://haoran-zh.github.io/" target="_blank">Haoran Zhang</a></div><div class="group-detail"><span class="group-role">Master's Student, CMU ECE</span><span class="group-date">Jan 2024 - Oct 2025</span><span class="group-extra">External Collaborator. Now PhD Student at UT Austin.</span></div></li>
 
 
-<li><div class="group-name"><a href="https://scholar.google.gr/citations?user=LPVQlBwAAAAJ&hl=en" target="_blank">Kai Han</a></div><div class="group-detail">Visiting PhD Student at SUTD, Apr 2024 - Oct 2024. Now Lecturer at Anhui University. </div></li>
+<li><div class="group-name"><a href="https://scholar.google.gr/citations?user=LPVQlBwAAAAJ&hl=en" target="_blank">Kai Han</a></div><div class="group-detail"><span class="group-role">Visiting PhD Student at SUTD</span><span class="group-date">Apr 2024 - Oct 2024</span><span class="group-extra">Now Lecturer at Anhui University.</span></div></li>
 
-<li><div class="group-name"><a href="https://scholar.google.gr/citations?user=UodbVgkAAAAJ&hl=en" target="_blank">Zejun Gong</a></div><div class="group-detail">Master's Student, CMU ECE, Sep 2023 - Sep 2024. Now at InterSystems.</div></li>
+<li><div class="group-name"><a href="https://scholar.google.gr/citations?user=UodbVgkAAAAJ&hl=en" target="_blank">Zejun Gong</a></div><div class="group-detail"><span class="group-role">Master's Student, CMU ECE</span><span class="group-date">Sep 2023 - Sep 2024</span><span class="group-extra">Now at InterSystems.</span></div></li>
 
-<li><div class="group-name"><a href="https://www.linkedin.com/in/zekaili/" target="_blank">Zekai Li</a></div><div class="group-detail">Master's Student, CMU ECE, Mar 2023 - Apr 2024. Now at Capital One.</div></li>
+<li><div class="group-name"><a href="https://www.linkedin.com/in/zekaili/" target="_blank">Zekai Li</a></div><div class="group-detail"><span class="group-role">Master's Student, CMU ECE</span><span class="group-date">Mar 2023 - Apr 2024</span><span class="group-extra">Now at Capital One.</span></div></li>
 
-<li><div class="group-name"><a href="https://www.linkedin.com/in/shikharsharma-/" target="_blank">Shikhar Sharma</a></div><div class="group-detail">Master's Student, CMU ECE, Jun 2022 - Dec 2023. Now at PayPal.</div></li>
+<li><div class="group-name"><a href="https://www.linkedin.com/in/shikharsharma-/" target="_blank">Shikhar Sharma</a></div><div class="group-detail"><span class="group-role">Master's Student, CMU ECE</span><span class="group-date">Jun 2022 - Dec 2023</span><span class="group-extra">Now at PayPal.</span></div></li>
 
-<li><div class="group-name"><a href="https://www.linkedin.com/in/shobaarunasalam" target="_blank">Shoba Arunasalam</a></div><div class="group-detail">Master's Student, CMU ECE, Jan 2023 - Dec 2023</div></li>
+<li><div class="group-name"><a href="https://www.linkedin.com/in/shobaarunasalam" target="_blank">Shoba Arunasalam</a></div><div class="group-detail"><span class="group-role">Master's Student, CMU ECE</span><span class="group-date">Jan 2023 - Dec 2023</span></div></li>
 
-<li><div class="group-name"><a href="https://scholar.google.com/citations?user=oEWycAUAAAAJ&hl=en" target="_blank">Edward Zhang</a></div><div class="group-detail">Undergraduate Student, CMU ECE, May 2023 - Dec 2023</div></li>
+<li><div class="group-name"><a href="https://scholar.google.com/citations?user=oEWycAUAAAAJ&hl=en" target="_blank">Edward Zhang</a></div><div class="group-detail"><span class="group-role">Undergraduate Student, CMU ECE</span><span class="group-date">May 2023 - Dec 2023</span></div></li>
 
-<li><div class="group-name"><a href="https://www.linkedin.com/in/ziwei-zhu" target="_blank">Ziwei Zhu</a></div><div class="group-detail">Master's Student, CMU ECE, May 2022 - Aug 2023</div></li>
+<li><div class="group-name"><a href="https://www.linkedin.com/in/ziwei-zhu" target="_blank">Ziwei Zhu</a></div><div class="group-detail"><span class="group-role">Master's Student, CMU ECE</span><span class="group-date">May 2022 - Aug 2023</span></div></li>
 
   </ul>
 </div>
     
+  </section>
+
+  <!-- ═══ Openings ═══ -->
+  <section class="page" id="page-openings" hidden>
+    <h1 class="page-title">Openings</h1>
+    <p>Recruitment details will be available here soon.</p>
   </section>
 
 </main>
@@ -1129,11 +1164,16 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
 
   function showPage(name) {
     if (name === current) return;
+    var target = document.getElementById('page-' + name);
+    if (!/^[a-z]+$/.test(name) || !target || !document.querySelector('.nav-links a[data-nav="' + name + '"]')) return;
     document.getElementById('page-' + current).hidden = true;
-    document.getElementById('page-' + name).hidden = false;
+    target.hidden = false;
     document.querySelector('.nav-links a.active').classList.remove('active');
     document.querySelector('.nav-links a[data-nav="' + name + '"]').classList.add('active');
     current = name;
+    if (window.location.hash !== '#' + name) {
+      try { window.history.replaceState(null, '', '#' + name); } catch (e) {}
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -1146,6 +1186,13 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
       }
     });
   });
+
+  function openHashPage() {
+    var name = window.location.hash.slice(1) || 'about';
+    showPage(name);
+  }
+  window.addEventListener('hashchange', openHashPage);
+  openHashPage();
 
   var newsScroll = document.getElementById('news-scroll');
   var newsFade = document.getElementById('news-fade');
