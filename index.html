@@ -4,27 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Marie Siew</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Karla:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Sans+3:wght@400;500;600;700&display=swap">
   <style>
 /* ═══ Design Tokens ═══ */
 :root {
   --ink: #1e1b27;
   --body-color: #4a4558;
-  --accent: #7c5cbf;
-  --accent-hover: #614a9a;
-  --accent-soft: #f0ecf8;
-  --surface: #faf9fc;
+  --accent: #8b4d3e;
+  --accent-hover: #6e392d;
+  --accent-soft: #f5e8e1;
+  --surface: #fcf8f1;
   --surface-raised: #ffffff;
-  --border: #e2dfe9;
+  --border: #e8ded2;
   --muted: #756e82;
-  --tag-bg: #f0ecf8;
-  --tag-text: #7c5cbf;
+  --tag-bg: #f5e8e1;
+  --tag-text: #8b4d3e;
   --link: #c2185b;
   --link-hover: #9c1449;
   --photo-bg: #dce1e8;
 
   --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --font-body: 'Karla', system-ui, -apple-system, sans-serif;
+  --font-body: 'Source Sans 3', system-ui, -apple-system, sans-serif;
 
   --measure: 56rem;
   --nav-height: 3.75rem;
@@ -244,7 +244,7 @@ a:focus-visible {
 }
 .research-box h3 {
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 1.25rem;
   font-weight: 600;
   color: var(--accent);
   margin-bottom: 0.6rem;
@@ -257,7 +257,7 @@ a:focus-visible {
   gap: 0.4rem;
 }
 .research-box li {
-  font-size: 1rem;
+  font-size: 1.06rem;
   line-height: 1.55;
   padding-left: 0.85rem;
   position: relative;
@@ -273,10 +273,31 @@ a:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 1.25rem;
-  margin-bottom: 2.75rem;
+  margin-bottom: 0.65rem;
   font-size: 1rem;
 }
 .contact-row a { font-weight: 500; }
+.collaboration-note {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+.recruitment-notice {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 2rem;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.recruitment-notice h2 {
+  color: var(--accent);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+.recruitment-notice p + p { margin-top: 0.65rem; }
+.recruitment-notice a { font-weight: 600; }
 
 .divider {
   border: none;
@@ -335,6 +356,22 @@ a:focus-visible {
   font-size: 0.95rem;
 }
 
+#page-awards .news-list li,
+#page-publications .news-list li {
+  font-size: 1.05rem;
+}
+#page-awards .news-date { font-size: 1rem; }
+
+/* Readability adjustments for News, Teaching and Service */
+#page-about .news-list li,
+#page-teaching .news-list li,
+#page-experience .news-list li { font-size: 1.06rem; }
+#page-about .news-date,
+#page-experience .news-date { font-size: 1rem; }
+#page-experience .exp-role { font-size: 1.08rem; }
+#page-experience .exp-org,
+#page-experience .exp-desc { font-size: 1.05rem; }
+
 /* ═══ Publications ═══ */
 .pub-year-heading {
   font-family: var(--font-display);
@@ -357,7 +394,7 @@ a:focus-visible {
   margin-bottom: 0.5rem;
 }
 .pub-item {
-  font-size: 0.97rem;
+  font-size: 1.03rem;
   line-height: 1.65;
   color: var(--ink);
 }
@@ -380,6 +417,27 @@ a:focus-visible {
   font-weight: 600;
   color: var(--link);
 }
+
+/* Full-width publication cards, grouped by year */
+#page-publications > .publication-card,
+#page-publications > .news-section {
+  background: var(--surface-raised);
+  border: none;
+  border-radius: 16px;
+  padding: clamp(1.1rem, 3vw, 1.6rem);
+  margin-bottom: 1.35rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#page-publications > .news-section:last-child { margin-bottom: 0; }
+#page-publications .publication-card > .pub-year-heading {
+  margin-top: 0;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0;
+  border: none;
+}
+#page-publications .publication-card > .pub-list { margin-bottom: 0; }
+#page-experience .guest-editor-entry { font-size: 1.06rem; line-height: 1.55; }
 
 /* ═══ Group ═══ */
 .group-list {
@@ -415,12 +473,12 @@ a:focus-visible {
 .group-name {
   font-weight: 600;
   color: var(--ink);
-  font-size: 1rem;
+  font-size: 1.06rem;
   line-height: 1.4;
 }
 .group-detail {
   color: var(--accent);
-  font-size: 0.93rem;
+  font-size: 1rem;
   line-height: 1.4;
 }
 
@@ -466,6 +524,69 @@ a:focus-visible {
   margin-top: 0.15rem;
   line-height: 1.55;
 }
+
+/* ═══ Rounded section cards: Awards, Teaching, Service ═══ */
+#page-awards > .news-section,
+#page-teaching > .exp-section,
+#page-experience > .exp-section {
+  background: var(--surface-raised);
+  border: none;
+  border-radius: 16px;
+  padding: clamp(1.1rem, 3vw, 1.6rem);
+  margin: 0 0 1.35rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#page-awards > .news-section:last-child,
+#page-teaching > .exp-section:last-child,
+#page-experience > .exp-section:last-child {
+  margin-bottom: 0;
+}
+#page-teaching > .exp-section > h2,
+#page-experience > .exp-section > h2 {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 1rem;
+}
+#page-experience > .exp-section > .exp-entry:last-child {
+  margin-bottom: 0;
+}
+
+/* ═══ Openings ═══ */
+#page-openings .opening-section + .opening-section {
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border);
+}
+#page-openings h2 {
+  color: var(--accent);
+  font-size: 1.55rem;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+}
+#page-openings h3 {
+  color: var(--accent);
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-top: 1.5rem;
+  margin-bottom: 0.55rem;
+}
+#page-openings p { margin-bottom: 0.8rem; }
+#page-openings strong { color: var(--accent); }
+#page-openings ul {
+  padding-left: 1.4rem;
+  margin: 0.45rem 0 1rem;
+}
+#page-openings li { margin-bottom: 0.35rem; }
+#page-openings li::marker { color: var(--accent); }
+#page-openings .research-topics-card {
+  background: var(--surface-raised);
+  border: none;
+  border-radius: 16px;
+  padding: clamp(1.1rem, 3vw, 1.6rem);
+}
+#page-openings .research-topics-card ul { margin-bottom: 0; }
+#page-openings .research-topics-card li:last-child { margin-bottom: 0; }
 
 /* ═══ Footer ═══ */
 .site-footer {
@@ -529,6 +650,7 @@ a:focus-visible {
 #page-experience .service-title {
   color: var(--accent);
 }
+#page-experience .tpc-list .service-title { color: var(--ink); }
   </style>
 </head>
 <body>
@@ -573,11 +695,18 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
       <a href="https://www.sutd.edu.sg/profile/marie-therese-siew-hui-lin/">Faculty Webpage</a>
       <p>Email: marie_siew [at] sutd.edu.sg</p>
     </div>
+    <p class="collaboration-note">Feel free to email me if you are interested in collaboration :)</p>
+
+    <div class="recruitment-notice">
+      <h2>🌱 Join our lab!</h2>
+      <p>I'm currently recruiting 1–2 PhD students for Fall 2027 / Spring 2028. See <a href="#openings">Openings</a> for more details.</p>
+      <p>I'm also recruiting visiting students and interns.</p>
+    </div>
 
     <div class="interests">
       <p class="section-label">Research Interests</p>
-      <p style="font-size:1rem; line-height:1.7; margin-bottom:1.25rem;">My research is on <span style="font-weight:600">distributed and networked intelligence</span>. In particular, I look at edge computing, federated learning, and optimization for wireless networks. While some of our work focuses on efficiency (accuracy, delay, energy), in other work we consider metrics beyond efficiency such as incentives, privacy preservation, fairness, safety, and sustainability.</p>
-      <p style="font-size:1rem; line-height:1.7; margin-bottom:1.25rem;">Selected Publications and some ongoing projects: </p>
+      <p style="font-size:1.08rem; line-height:1.7; margin-bottom:1.25rem;">My research is on <span style="font-weight:600">distributed and networked intelligence</span>, with a focus on distributed intelligence (edge computing, federated learning, and multi-agent collaboration) and wireless network optimization and intelligence. Besides improving efficiency (accuracy, delay, and energy consumption), our work also addresses broader considerations such as incentives, privacy, fairness, safety, and sustainability.</p>
+      <p style="font-size:1.08rem; line-height:1.7; margin-bottom:1.25rem;">Selected Publications and some ongoing projects: </p>
       <div class="research-boxes">
         <div class="research-box">
 
@@ -601,7 +730,11 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
   <a href="https://ieeexplore.ieee.org/document/10278840">ICC '23</a>
 </div>
             </li>
-            <li>Carbon-aware distributed computing and learning</li>
+            <li>Towards Sustainable/ carbon-aware distributed computing and learning
+              <div class="research-papers">
+                <a href="https://ieeexplore.ieee.org/document/11712014">PIMRC '26</a>
+              </div>
+            </li>
             
           </ul>
         </div>
@@ -761,7 +894,7 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
             <li><span class="news-date">Mar 2023</span><span>Attended <span style="color:var(--accent)">IEEE CISS</span> at Baltimore! Presented our work on RL for rare events in edge computing and served as a session chair for Networks III.</span></li>
             <li><span class="news-date">Jan 2023</span><span>Our paper on actor-critic RL for resilient resource allocation in edge computing has been accepted at <span style="color:var(--accent)">IEEE CISS</span>!</span></li>
             <li><span class="news-date">Jan 2023</span><span>Our paper on differentially private Q-learning for MEC offloading has been accepted at <span style="color:var(--accent)">IEEE ICC</span>! <a href="https://arxiv.org/abs/2302.04608">[Link]</a></span></li>
-            <li><span class="news-date">Sep 2022</span><span>We organized the second ECOFEC: Workshop on the Economics of Fog and Edge Computing, at <span style="color:var(--accent)">IEEE SECON 2022</span>. <a href="https://secon2022.ieee-secon.org/ecofec-workshop-on-the-economics-of-fog-edge-and-cloud-computing/">[Workshop link]</a> <a href="https://secon2022.ieee-secon.org/program/">[Program]</a></span></li>
+            <li><span class="news-date">Sep 2022</span><span>We organized the second ECOFEC: Workshop on the Economics of Fog and Edge Computing, at <span style="color:var(--accent)">IEEE SECON 2022</span>. <a href="https://secon2022.ieee-secon.org/authors/call-for-workshop-papers/ecofec-workshop-on-the-economics-of-fog-edge-and-cloud-computing/index.html">[Workshop link]</a> <a href="https://secon2022.ieee-secon.org/program/">[Program]</a></span></li>
           </ul>
         </div>
       </div>
@@ -773,84 +906,96 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
   <section class="page" id="page-publications" hidden>
     <h1 class="page-title">Publications</h1>
 
-    <div class="pub-year-heading">2026</div>
-    <ol class="pub-list">
-      <li class="pub-item"><span class="pub-num">45.</span>  Baosheng Li, Qianlong Dang, Binquan Guo, Miao Du, Jiangtian Nie, Marie Siew, Jianhang Tang, Celimuge Wu and Zhu Han, &ldquo;<span class="pub-name"> OASIS: Toward Sustainable Space Intelligence with Energy-Aware Distributed AI in LEO Mega-Constellations </span>&rdquo;, in IEEE Internet of Things Magazine (<b>IoTMag</b>) 2026. </li>
+    <div class="publication-card">
+  <div class="pub-year-heading">2026</div>
+      <ol class="pub-list">
+        <li class="pub-item"><span class="pub-num">45.</span>  Baosheng Li, Qianlong Dang, Binquan Guo, Miao Du, Jiangtian Nie, Marie Siew, Jianhang Tang, Celimuge Wu and Zhu Han, &ldquo;<span class="pub-name"> OASIS: Toward Sustainable Space Intelligence with Energy-Aware Distributed AI in LEO Mega-Constellations </span>&rdquo;, in IEEE Internet of Things Magazine (<b>IoTMag</b>) 2026. </li>
+  
+       <li class="pub-item"><span class="pub-num">44.</span>  Kai Han, Marie Siew, Wenbin Gong, Symeon Chatzinotas, Qianyi Ren, &ldquo;<span class="pub-name"> CAET: Cyclic Asynchronous Evolution Topology Scheduling for LEO Satellite Optical Networks </span>&rdquo;, in Proc. Asia-Pacific Conference on Communications (<b>APCC</b>) 2026. </li>
+        <li class="pub-item"><span class="pub-num">43.</span> Hanqing Yang, Shiyu Chen, Narjes Nourzad, Marie Siew, Jingdi Chen, Carlee Joe-Wong &ldquo;<span class="pub-name">COOP^2: Defining, Observing, and Repairing Cooperation in LLM Multi-Agent Systems </span>&rdquo;, in Proc. Conference on Neural Information Processing Systems (<b>NeurIPS</b>) 2026. <a href="https://arxiv.org/abs/2603.00349">[Preprint]</a> <a href="https://happyeureka.github.io/coop2/">[Webpage]</a> </li>
+  
+        <li class="pub-item"><span class="pub-num">42.</span> Kai Han, Marie Siew, Lei Cheng, Tony Q. S. Quek and Wenbin Gong &ldquo;<span class="pub-name">An Optical Network Management Method for LEO Satellite Internet Based on Domain Autonomy</span>&rdquo;, in Proc. IEEE International Conference on Communication Technology (<b>ICCT</b>) 2026.</li> 
+  
+        <li class="pub-item"><span class="pub-num">41.</span> Haoqing Jiang, Qichao Xu, Zhou Su, Marie Siew, Yihao Qi, Zehui Xiong &ldquo;<span class="pub-name">Incentivizing Efficient Zeroth-Order Federated Fine-Tuning of Generative AI in Satellite-UAV Cooperative Networks</span>&rdquo;, in Proc. International Conference on Wireless and Mobile Computing, Networking and Communications (<b>WiMob</b>) 2026. <span class="pub-award">Rising Star Paper Award!</span> <a href="https://ieeexplore.ieee.org/document/11778067">[Link]</a> </li>
+  
+        <li class="pub-item"><span class="pub-num">40.</span> Qiqi Ren, Zhaoji Zhang, Ying Li, Marie Siew, and Zehui Xiong &ldquo;<span class="pub-name">Rate-Splitting Grant-Free Transmission for Uplink Coexistence in LEO Satellite Networks</span>&rdquo;, in Proc. Global Communications Conference (<b>GLOBECOM</b>) 2026.</li>
+        <li class="pub-item"><span class="pub-num">39.</span> Qiulei Huang, Jiacheng Wang, Zehui Xiong, Chengwen Xing, Marie Siew, Nan Zhao, Sumei Sun &ldquo;<span class="pub-name">Energy-Efficient Near-Field Sensing for Secure Low-Altitude Networks: Does Mamba Deliver</span>&rdquo;, in Proc. Global Communications Conference (<b>GLOBECOM</b>) 2026.</li>
+        <li class="pub-item"><span class="pub-num">38.</span> Haoran Zhang, Caina Figueiredo Pereira, Marie Siew, Xutong Liu, Carlee Joe-Wong, Rachid El-Azouzi, &ldquo;<span class="pub-name">FedSteer: Taming Extreme Gradient Staleness in Federated Learning with Corrective Projections and Caching</span>&rdquo;, in Proc. Conference on Uncertainty in Artificial Intelligence (<b>UAI</b>) 2026. <a href="https://arxiv.org/pdf/2606.10124">[Preprint]</a></li>
+        <li class="pub-item"><span class="pub-num">37.</span> Binquan Guo, Zhou Zhang*, Junfeng Zhai, Marie Siew*, Zehui Xiong, &ldquo;<span class="pub-name">Optimizing Virtual Network Embedding Utilization in Data Center Networks via Pattern Matching </span>&rdquo;, in Proc. IEEE International Symposium on Personal, Indoor and Mobile Radio Communication (<b>PIMRC</b>) 2026. <a href="https://ieeexplore.ieee.org/document/11712014">[Link]</a> </li>
+        <li class="pub-item"><span class="pub-num">36.</span> Yuxin Li, Guangyue Lu, Yinghui Ye, Liqin Shi, Zehui Xiong, Marie Siew, and Tony Q. S. Quek, &ldquo;<span class="pub-name">Phase-Assisted Modulation and Non-Coherent Detection for Ambient Backscatter Communication</span>&rdquo;, in Proc. IEEE International Symposium on Personal, Indoor and Mobile Radio Communication (<b>PIMRC</b>) 2026. <a href="https://ieeexplore.ieee.org/document/11711830/">[Link]</a></li>
+        <li class="pub-item"><span class="pub-num">35.</span> Yuxin Li, Guangyue Lu, Yinghui Ye, Zehui Xiong, Marie Siew, &ldquo;<span class="pub-name">Symbol Timing Offset Estimation for Ambient Backscatter Communication</span>&rdquo;, in IEEE Transactions on Vehicular Technology (<b>TVT</b>) 2026. <a href="https://ieeexplore.ieee.org/abstract/document/11534113">[Link]</a></li>
+        <li class="pub-item"><span class="pub-num">34.</span> Qiqi Ren, Zhaoji Zhang, Ying Li, Guanghui Song, Marie Siew, Zehui Xiong, &ldquo;<span class="pub-name">Outage Analysis of Uplink Service Coexistence in LEO Satellite Networks With Rate-Splitting Grant-Free Transmission</span>&rdquo;, IEEE Transactions on Wireless Communication (<b>TWC</b>) 2026. <a href="https://ieeexplore.ieee.org/abstract/document/11540409/">[Link]</a></li>
+        <li class="pub-item"><span class="pub-num">33.</span> Yuxin Li, Guangyue Lu, Yinghui Ye, Zehui Xiong, Marie Siew, Liqin Shi, and Xuli Gao, &ldquo;<span class="pub-name">Timing Synchronization and Symbol Detection in Ambient Backscatter Communication</span>&rdquo;, in IEEE Transactions on Wireless Communications (<b>TWC</b>) 2026. <a href="https://ieeexplore.ieee.org/abstract/document/11456334/">[Link]</a></li>
+        <li class="pub-item"><span class="pub-num">32.</span> Baosheng Li, Weifeng Gao, Xiumei Deng, Jin Xie, Zehui Xiong, Marie Siew, Binquan Guo, Shiwen Mao, Zhu Han, &ldquo;<span class="pub-name">Decentralized Federated Learning over Time-Varying and Heterogeneous Mobile Computing Networks</span>&rdquo;, in IEEE Transactions on Mobile Computing (<b>TMC</b>) 2025. <a href="https://ieeexplore.ieee.org/document/11271539">[Link]</a></li>
+        <li class="pub-item"><span class="pub-num">31.</span> Avirup Das, Marie Siew, Xiaoxi Zhang, and David Yau, &ldquo;<span class="pub-name">Fairness-aware Adaptive Throughput Optimization for 5G Wireless Networks</span>&rdquo;, in Proc. IEEE Wireless Communications and Networking Conference (<b>WCNC</b>), Kuala Lumpur, Apr 2026. <a href="https://ieeexplore.ieee.org/abstract/document/11555494/">[Link]</a></li>
+      </ol>
+    </div>
 
-     <li class="pub-item"><span class="pub-num">44.</span>  Kai Han, Marie Siew, Wenbin Gong, Symeon Chatzinotas, Qianyi Ren, &ldquo;<span class="pub-name"> CAET: Cyclic Asynchronous Evolution Topology Scheduling for LEO Satellite Optical Networks </span>&rdquo;, in Proc. Asia-Pacific Conference on Communications (<b>APCC</b>) 2026. </li>
-      <li class="pub-item"><span class="pub-num">43.</span> Hanqing Yang, Shiyu Chen, Narjes Nourzad, Marie Siew, Jingdi Chen, Carlee Joe-Wong &ldquo;<span class="pub-name">COOP^2: Defining, Observing, and Repairing Cooperation in LLM Multi-Agent Systems </span>&rdquo;, in Proc. Conference on Neural Information Processing Systems (<b>NeurIPS</b>) 2026. <a href="https://arxiv.org/abs/2603.00349">[Preprint]</a> <a href="https://happyeureka.github.io/coop2/">[Webpage]</a> </li>
+    <div class="publication-card">
+  <div class="pub-year-heading">2025</div>
+      <ol class="pub-list">
+        <li class="pub-item"><span class="pub-num">30.</span> Nan Li, Wanting Yang, Marie Siew, Zehui Xiong, Binbin Chen, Shiwen Mao, Kwok-Yan Lam, &ldquo;<span class="pub-name">Hierarchical Collaborative Fine-Tuning for Personalized Edge-End Hybrid Inference of Stable Diffusion Models</span>&rdquo;, in AAAI 2026 Workshop on Machine Learning for Wireless Communication and Networks, <b>ML4Wireless</b>. <span class="pub-award">Best Student Paper Award!</span></li>
+        <li class="pub-item"><span class="pub-num">29.</span> Jiajia Zhou, Ruonan Zhang, Xiaoqian Yi, Marie Siew, Bin Li, Daosen Zhai, &ldquo;<span class="pub-name">Neural Network-based Vegetation Attenuation Measurement and Modeling for Air-to-Ground Channels</span>&rdquo;, in AAAI 2026 Workshop on Machine Learning for Wireless Communication and Networks, <b>ML4Wireless</b>.</li>
+        <li class="pub-item"><span class="pub-num">28.</span> Xuang Liang, Jianhua Tang, Marie Siew, and Tony Q. S. Quek, &ldquo;<span class="pub-name">Adaptive Clustering-Enabled Large-Scale Decentralized Federated Learning</span>&rdquo;, in IEEE Transactions on Mobile Computing (<b>TMC</b>) 2025. <a href="https://ieeexplore.ieee.org/document/11231365">[Link]</a> <a href="https://www.authorea.com/doi/full/10.22541/au.172797193.38520423">[Preprint]</a></li>
+        <li class="pub-item"><span class="pub-num">27.</span> <b>Marie Siew</b>, Shikhar Sharma, Zekai Li, Kun Guo, Chao Xu, Tania Lorido-Botran, Tony Q. S. Quek and Carlee Joe-Wong, &ldquo;<span class="pub-name">FIRE: A Failure-Adaptive Reinforcement Learning Framework for Edge Computing Migrations</span>&rdquo;, in IEEE Transactions on Services Computing (<b>TSC</b>) 2025. <a href="https://ieeexplore.ieee.org/document/11223793">[Paper]</a> <a href="https://arxiv.org/abs/2209.14399">[Preprint]</a> <a href="https://github.com/ShikhSh/MultiUser-FIRE">[Code]</a></li>
+        <li class="pub-item"><span class="pub-num">26.</span> Binquan Guo, Junteng Cao, Marie Siew, Binbin Chen, Tony Q.S. Quek, Han Zhu, &ldquo;<span class="pub-name">Accelerating Privacy-Preserving Federated Learning in Large-Scale LEO Satellite Systems</span>&rdquo;, in Proc. IEEE International Conference on Trust, Security and Privacy in Computing and Communications (<b>TrustCom</b>), Guiyang, Nov 2025. <a href="https://arxiv.org/pdf/2509.12222">[Preprint]</a></li>
+        <li class="pub-item"><span class="pub-num">25.</span> Bin Yang, Xuan Liang, Jianhua Tang, Marie Siew, &ldquo;<span class="pub-name">Buffer-Aided Semi-Asynchronous Federated Learning</span>&rdquo;, in Proc. IEEE International Conference on Communication Technology (<b>ICCT</b>), Shenyang, Oct 2025.</li>
+        <li class="pub-item"><span class="pub-num">24.</span> Ruide Cao, Marie Siew, David Yau, &ldquo;<span class="pub-name">A User-to-User Resource Reselling Game in Open RAN with Buffer Rollover</span>&rdquo;, in Proc. IEEE Global Communications Conference (<b>GLOBECOM</b>), Taipei, Dec 2025. <a href="https://arxiv.org/abs/2509.19392">[Preprint]</a></li>
+        <li class="pub-item"><span class="pub-num">23.</span> Xuang Liang, Jianhua Tang, and Marie Siew, &ldquo;<span class="pub-name">Decentralized Federated Learning Framework for Social IoT with Dynamic Network Topology</span>&rdquo;, IEEE Internet of Things Journal (<b>IoTJ</b>) 2025. <a href="https://ieeexplore.ieee.org/document/11067955">[Link]</a></li>
+        <li class="pub-item"><span class="pub-num">22.</span> <b>Marie Siew</b>, Haoran Zhang, Jong-Ik Park, Yuezhou Liu, Yichen Ruan, Lili Su, Stratis Ioannidis, Edmund Yeh, and Carlee Joe-Wong, &ldquo;<span class="pub-name">Fair Concurrent Training of Multiple Models in Federated Learning</span>&rdquo;, IEEE Transactions on Networking (<b>TON</b>) 2025. <a href="https://ieeexplore.ieee.org/document/11047262">[Link]</a> <a href="https://arxiv.org/abs/2404.13841">[Preprint]</a></li>
+        <li class="pub-item"><span class="pub-num">21.</span> Kai Han, Marie Siew*, Bingbing Xu, Shengjun Guo, Wenbin Gong*, Tony Q. S. Quek*, and Qianyi Ren, &ldquo;<span class="pub-name">On-Demand Optimization Method for Cross-Layer Topology in Multi-Task VLEO and Mega-LEO Heterogeneous Satellite Networks</span>&rdquo;, IEEE Transactions on Wireless Communication (<b>TWC</b>) 2025. <a href="https://ieeexplore.ieee.org/document/11029182">[Link]</a> <a href="https://www.techrxiv.org/doi/full/10.36227/techrxiv.172054205.51243418/v1">[Preprint]</a> *corresponding authors</li>
+        <li class="pub-item"><span class="pub-num">20.</span> Zejun Gong<sup>^</sup>, Haoran Zhang<sup>^</sup>, Marie Siew, Carlee Joe-Wong, Rachid El-Azouzi, &ldquo;<span class="pub-name">Group-based Client Sampling in Multi-Model Federated Learning</span>&rdquo;, in Proc. IEEE Vehicular Technology Conference (<b>VTC</b>) &ndash; Spring, Oslo, June 2025. <a href="https://ieeexplore.ieee.org/document/11174649">[Link]</a> <sup>^</sup>co-first authors</li>
+      </ol>
+    </div>
 
-      <li class="pub-item"><span class="pub-num">42.</span> Kai Han, Marie Siew, Lei Cheng, Tony Q. S. Quek and Wenbin Gong &ldquo;<span class="pub-name">An Optical Network Management Method for LEO Satellite Internet Based on Domain Autonomy</span>&rdquo;, in Proc. IEEE International Conference on Communication Technology (<b>ICCT</b>) 2026.</li> 
+    <div class="publication-card">
+  <div class="pub-year-heading">2024</div>
+      <ol class="pub-list">
+        <li class="pub-item"><span class="pub-num">19.</span> Hanqing Yang, Jingdi Chen, Marie Siew, Tania Lorido-Botran, Carlee Joe-Wong, &ldquo;<span class="pub-name">LLM-Powered Decentralized Generative Agents with Adaptive Hierarchical Knowledge Graph for Cooperative Planning</span>&rdquo;, AAAI 2025 Workshop on Multi-Agent AI in the Real World (<b>MARW</b>), Philadelphia, March 2025. <a href="https://happyeureka.github.io/damcs/">[Project]</a> <a href="https://arxiv.org/pdf/2502.05453">[Paper]</a> <a href="https://github.com/13RENDA/Mcrafter_LLM_Agent">[Code]</a></li>
+        <li class="pub-item"><span class="pub-num">18.</span> Aditya Kumar<sup>^</sup>, Hanqing Yang<sup>^</sup>, Wai Shun Lee, Jet Wei Goh, Carlee Joe-Wong, Marie Siew, &ldquo;<span class="pub-name">Towards Adversarially Robust Human-in-the-loop Learning for HVAC Systems</span>&rdquo;, AAAI 2025 Workshop on Artificial Intelligence for Wireless Communications and Networking (<b>AI4WCN</b>), Philadelphia, March 2025. <a href="https://openreview.net/forum?id=4Cdf8XL1YC">[Paper]</a> <sup>^</sup>co-first authors. *The first &amp; fourth authors are SUTD undergraduate students.</li>
+        <li class="pub-item"><span class="pub-num">17.</span> Kai Han, Marie Siew*, Bingbing Xu, Shengjun Guo, Tianxiang Wang, Wenbin Gong*, Tony Q. S. Quek*, and Qianyi Ren, &ldquo;<span class="pub-name">A Distributed Collaborative Data Relay Method: VLEO Earth Observation Constellation Cross-Layer Access to the Mega-LEO Satellite Internet</span>&rdquo;, IEEE Internet of Things Journal (<b>IoTJ</b>), 2024. <a href="https://ieeexplore.ieee.org/abstract/document/10772451">[Link]</a></li>
+        <li class="pub-item"><span class="pub-num">16.</span> Kai Han, Bingbing Xu, Marie Siew*, Wenbin Gong*, Tony Q. S. Quek*, and Qianyi Ren, &ldquo;<span class="pub-name">Distributed Multi-objective Topology Optimization Method in VLEO-LEO Satellite Networks</span>&rdquo;, in Proc. IEEE Global Communications Conference (<b>GLOBECOM</b>), Cape Town, South Africa, December 2024. <a href="https://ieeexplore.ieee.org/document/10901675">[Link]</a> *corresponding authors</li>
+        <li class="pub-item"><span class="pub-num">15.</span> Haoran Zhang, Zekai Li, Zejun Gong, Marie Siew*, Carlee Joe-Wong, Rachid El-Azouzi, &ldquo;<span class="pub-name">Optimal Variance-Reduced Client Sampling for Multiple Model Federated Learning</span>&rdquo;, in Proc. IEEE International Conference on Distributed Computing Systems (<b>ICDCS</b> Posters), Jersey City, July 2024. <a href="https://haoran-zh.github.io/Publications/ICDCS_Poster_MMFL_optimal_sampling__gradient_norm_.pdf">[Preprint]</a> <a href="https://haoran-zh.github.io/data/ICDCS_poster.pdf">[Poster]</a> *corresponding author <span class="pub-award">Best Poster Award!</span></li>
+        <li class="pub-item"><span class="pub-num">14.</span> Hanqing Yang, Marie Siew*, and Carlee Joe-Wong, &ldquo;<span class="pub-name">An LLM-Based Digital Twin for Optimizing Human-in-the Loop Systems</span>&rdquo;, in Proc. International Workshop on Foundation Models for Cyber-Physical Systems &amp; Internet of Things (<b>FMSys</b>), held at CPS-IoT Week, Hong Kong, May 2024. <a href="https://github.com/HappyEureka/LLM_digital_twin">[Code]</a> <a href="https://ieeexplore.ieee.org/document/10590311">[Paper]</a> <a href="https://arxiv.org/abs/2403.16809">[Preprint]</a> *corresponding author</li>
+      </ol>
+    </div>
 
-      <li class="pub-item"><span class="pub-num">41.</span> Haoqing Jiang, Qichao Xu, Zhou Su, Marie Siew, Yihao Qi, Zehui Xiong &ldquo;<span class="pub-name">Incentivizing Efficient Zeroth-Order Federated Fine-Tuning of Generative AI in Satellite-UAV Cooperative Networks</span>&rdquo;, in Proc. International Conference on Wireless and Mobile Computing, Networking and Communications (<b>WiMob</b>) 2026. <span class="pub-award">Rising Star Paper Award!</span> <a href="https://ieeexplore.ieee.org/document/11778067">[Link]</a> </li>
+    <div class="publication-card">
+  <div class="pub-year-heading">2023</div>
+      <ol class="pub-list">
+        <li class="pub-item"><span class="pub-num">13.</span> Sha Xie, Marie Siew, Lingxiang Li, Zhi Chen, Tianlong Yang, &ldquo;<span class="pub-name">Minimizing the THz Communication Outage Probability with ISAC for Delay-Sensitive Services</span>&rdquo;, in Proc. IEEE Global Communications Conference (<b>GLOBECOM</b>), Kuala Lumpur, December 2023. <a href="https://ieeexplore.ieee.org/document/10437612">[Link]</a></li>
+        <li class="pub-item"><span class="pub-num">12.</span> <b>Marie Siew</b>, Shikhar Sharma, Kun Guo, Desmond Cai, Wanli Wen, Carlee Joe-Wong, Tony Q. S. Quek, &ldquo;<span class="pub-name">Towards Effective Resource Procurement in MEC: a Resource Re-selling Framework</span>&rdquo;, IEEE Trans. Services Computing (<b>TSC</b>), 2023. <a href="https://ieeexplore.ieee.org/document/10323475">[Paper]</a> <a href="https://arxiv.org/abs/2203.00825">[Preprint]</a></li>
+        <li class="pub-item"><span class="pub-num">11.</span> Xiongyue Wu, Jianhua Tang, and Marie Siew, &ldquo;<span class="pub-name">Digital Twin-assisted Semi-Federated Learning Framework for Industrial Edge Intelligence</span>&rdquo;, <b>China Communications</b>, 2023. <a href="https://ieeexplore.ieee.org/document/10495817">[Link]</a></li>
+        <li class="pub-item"><span class="pub-num">10.</span> Yuezhou Liu, Lili Su, Carlee Joe-Wong, Stratis Ioannidis, Edmund Yeh, Marie Siew, &ldquo;<span class="pub-name">Cache Enabled Federated Learning Systems</span>&rdquo;, in Proc. International Symposium on Theory, Algorithmic Foundations, and Protocol Design for Mobile Networks and Mobile Computing (ACM <b>MobiHoc</b>), Washington DC, October 2023. <a href="https://dl.acm.org/doi/abs/10.1145/3565287.3610264">[Link]</a></li>
+        <li class="pub-item"><span class="pub-num">9.</span> Shuying Gan, Marie Siew, Chao Xu and Tony Q. S. Quek, &ldquo;<span class="pub-name">Differentially Private Deep Q-Learning for Pattern Privacy Preservation in MEC Offloading</span>&rdquo;, in Proc. IEEE International Conference on Communications (<b>ICC</b>), Rome, May 2023. <a href="https://ieeexplore.ieee.org/document/10278840">[Link]</a> <a href="https://arxiv.org/abs/2302.04608">[Preprint]</a></li>
+        <li class="pub-item"><span class="pub-num">8.</span> <b>Marie Siew</b>, Shoba Arunasalam, Yichen Ruan, Ziwei Zhu, Lili Su, Stratis Ioannidis, Edmund Yeh, and Carlee Joe-Wong, &ldquo;<span class="pub-name">Fair Training of Multiple Federated Learning Models on Resource Constrained Network Devices</span>&rdquo;, in Proc. ACM/IEEE International Conference on Information Processing in Sensor Networks (<b>IPSN</b> Posters, CPS-IoT Week), San Antonio, May 2023. <a href="https://dl.acm.org/doi/abs/10.1145/3583120.3589835">[Link]</a> <span class="pub-award">Best Poster Award!</span></li>
+        <li class="pub-item"><span class="pub-num">7.</span> <b>Marie Siew</b>, Shikhar Sharma, and Carlee Joe-Wong, &ldquo;<span class="pub-name">ACRE: Actor Critic Reinforcement Learning for Failure-Aware Edge Computing Migrations</span>&rdquo;, in Proc. IEEE Conference on Information Science and Systems (<b>CISS</b>), Baltimore, March 2023. <a href="https://ieeexplore.ieee.org/abstract/document/10089694">[Link]</a></li>
+      </ol>
+    </div>
 
-      <li class="pub-item"><span class="pub-num">40.</span> Qiqi Ren, Zhaoji Zhang, Ying Li, Marie Siew, and Zehui Xiong &ldquo;<span class="pub-name">Rate-Splitting Grant-Free Transmission for Uplink Coexistence in LEO Satellite Networks</span>&rdquo;, in Proc. Global Communications Conference (<b>GLOBECOM</b>) 2026.</li>
-      <li class="pub-item"><span class="pub-num">39.</span> Qiulei Huang, Jiacheng Wang, Zehui Xiong, Chengwen Xing, Marie Siew, Nan Zhao, Sumei Sun &ldquo;<span class="pub-name">Energy-Efficient Near-Field Sensing for Secure Low-Altitude Networks: Does Mamba Deliver</span>&rdquo;, in Proc. Global Communications Conference (<b>GLOBECOM</b>) 2026.</li>
-      <li class="pub-item"><span class="pub-num">38.</span> Haoran Zhang, Caina Figueiredo Pereira, Marie Siew, Xutong Liu, Carlee Joe-Wong, Rachid El-Azouzi, &ldquo;<span class="pub-name">FedSteer: Taming Extreme Gradient Staleness in Federated Learning with Corrective Projections and Caching</span>&rdquo;, in Proc. Conference on Uncertainty in Artificial Intelligence (<b>UAI</b>) 2026. <a href="https://arxiv.org/pdf/2606.10124">[Preprint]</a></li>
-      <li class="pub-item"><span class="pub-num">37.</span> Binquan Guo, Zhou Zhang*, Junfeng Zhai, Marie Siew*, Zehui Xiong, &ldquo;<span class="pub-name">Optimizing Virtual Network Embedding Utilization in Data Center Networks via Pattern Matching </span>&rdquo;, in Proc. IEEE International Symposium on Personal, Indoor and Mobile Radio Communication (<b>PIMRC</b>) 2026. <a href="https://ieeexplore.ieee.org/document/11712014">[Link]</a> </li>
-      <li class="pub-item"><span class="pub-num">36.</span> Yuxin Li, Guangyue Lu, Yinghui Ye, Liqin Shi, Zehui Xiong, Marie Siew, and Tony Q. S. Quek, &ldquo;<span class="pub-name">Phase-Assisted Modulation and Non-Coherent Detection for Ambient Backscatter Communication</span>&rdquo;, in Proc. IEEE International Symposium on Personal, Indoor and Mobile Radio Communication (<b>PIMRC</b>) 2026. <a href="https://ieeexplore.ieee.org/document/11711830/">[Link]</a></li>
-      <li class="pub-item"><span class="pub-num">35.</span> Yuxin Li, Guangyue Lu, Yinghui Ye, Zehui Xiong, Marie Siew, &ldquo;<span class="pub-name">Symbol Timing Offset Estimation for Ambient Backscatter Communication</span>&rdquo;, in IEEE Transactions on Vehicular Technology (<b>TVT</b>) 2026. <a href="https://ieeexplore.ieee.org/abstract/document/11534113">[Link]</a></li>
-      <li class="pub-item"><span class="pub-num">34.</span> Qiqi Ren, Zhaoji Zhang, Ying Li, Guanghui Song, Marie Siew, Zehui Xiong, &ldquo;<span class="pub-name">Outage Analysis of Uplink Service Coexistence in LEO Satellite Networks With Rate-Splitting Grant-Free Transmission</span>&rdquo;, IEEE Transactions on Wireless Communication (<b>TWC</b>) 2026. <a href="https://ieeexplore.ieee.org/abstract/document/11540409/">[Link]</a></li>
-      <li class="pub-item"><span class="pub-num">33.</span> Yuxin Li, Guangyue Lu, Yinghui Ye, Zehui Xiong, Marie Siew, Liqin Shi, and Xuli Gao, &ldquo;<span class="pub-name">Timing Synchronization and Symbol Detection in Ambient Backscatter Communication</span>&rdquo;, in IEEE Transactions on Wireless Communications (<b>TWC</b>) 2026. <a href="https://ieeexplore.ieee.org/abstract/document/11456334/">[Link]</a></li>
-      <li class="pub-item"><span class="pub-num">32.</span> Baosheng Li, Weifeng Gao, Xiumei Deng, Jin Xie, Zehui Xiong, Marie Siew, Binquan Guo, Shiwen Mao, Zhu Han, &ldquo;<span class="pub-name">Decentralized Federated Learning over Time-Varying and Heterogeneous Mobile Computing Networks</span>&rdquo;, in IEEE Transactions on Mobile Computing (<b>TMC</b>) 2025. <a href="https://ieeexplore.ieee.org/document/11271539">[Link]</a></li>
-      <li class="pub-item"><span class="pub-num">31.</span> Avirup Das, Marie Siew, Xiaoxi Zhang, and David Yau, &ldquo;<span class="pub-name">Fairness-aware Adaptive Throughput Optimization for 5G Wireless Networks</span>&rdquo;, in Proc. IEEE Wireless Communications and Networking Conference (<b>WCNC</b>), Kuala Lumpur, Apr 2026. <a href="https://ieeexplore.ieee.org/abstract/document/11555494/">[Link]</a></li>
-    </ol>
+    <div class="publication-card">
+  <div class="pub-year-heading">2021</div>
+      <ol class="pub-list">
+        <li class="pub-item"><span class="pub-num">6.</span> Lingxiang Li, Marie Siew, Tony Q. S. Quek, and Zhi Chen, &ldquo;<span class="pub-name">Optimal Pricing for Job Offloading in the MEC System with Two Priority Classes</span>&rdquo;, IEEE Trans. Vehicular Technology (<b>TVT</b>), vol. 70, no. 8, pp. 8080&ndash;8091, Aug. 2021. <a href="https://arxiv.org/abs/1905.07749">[Link]</a></li>
+        <li class="pub-item"><span class="pub-num">5.</span> <b>Marie Siew</b>, Kun Guo, Desmond Cai, Lingxiang Li, and Tony Q. S. Quek, &ldquo;<span class="pub-name">Let&rsquo;s Share VMs: Optimal Placement and Pricing across Base Stations in MEC Systems</span>&rdquo;, in Proc. IEEE International Conference on Computer Communications (<b>INFOCOM</b>), May 2021. <a href="https://ieeexplore.ieee.org/abstract/document/9488854">[Link]</a> <a href="https://arxiv.org/abs/2101.06129">[Preprint]</a></li>
+      </ol>
+    </div>
 
-    <div class="pub-year-heading">2025</div>
-    <ol class="pub-list">
-      <li class="pub-item"><span class="pub-num">30.</span> Nan Li, Wanting Yang, Marie Siew, Zehui Xiong, Binbin Chen, Shiwen Mao, Kwok-Yan Lam, &ldquo;<span class="pub-name">Hierarchical Collaborative Fine-Tuning for Personalized Edge-End Hybrid Inference of Stable Diffusion Models</span>&rdquo;, in AAAI 2026 Workshop on Machine Learning for Wireless Communication and Networks, <b>ML4Wireless</b>. <span class="pub-award">Best Student Paper Award!</span></li>
-      <li class="pub-item"><span class="pub-num">29.</span> Jiajia Zhou, Ruonan Zhang, Xiaoqian Yi, Marie Siew, Bin Li, Daosen Zhai, &ldquo;<span class="pub-name">Neural Network-based Vegetation Attenuation Measurement and Modeling for Air-to-Ground Channels</span>&rdquo;, in AAAI 2026 Workshop on Machine Learning for Wireless Communication and Networks, <b>ML4Wireless</b>.</li>
-      <li class="pub-item"><span class="pub-num">28.</span> Xuang Liang, Jianhua Tang, Marie Siew, and Tony Q. S. Quek, &ldquo;<span class="pub-name">Adaptive Clustering-Enabled Large-Scale Decentralized Federated Learning</span>&rdquo;, in IEEE Transactions on Mobile Computing (<b>TMC</b>) 2025. <a href="https://ieeexplore.ieee.org/document/11231365">[Link]</a> <a href="https://www.authorea.com/doi/full/10.22541/au.172797193.38520423">[Preprint]</a></li>
-      <li class="pub-item"><span class="pub-num">27.</span> <b>Marie Siew</b>, Shikhar Sharma, Zekai Li, Kun Guo, Chao Xu, Tania Lorido-Botran, Tony Q. S. Quek and Carlee Joe-Wong, &ldquo;<span class="pub-name">FIRE: A Failure-Adaptive Reinforcement Learning Framework for Edge Computing Migrations</span>&rdquo;, in IEEE Transactions on Services Computing (<b>TSC</b>) 2025. <a href="https://ieeexplore.ieee.org/document/11223793">[Paper]</a> <a href="https://arxiv.org/abs/2209.14399">[Preprint]</a> <a href="https://github.com/ShikhSh/MultiUser-FIRE">[Code]</a></li>
-      <li class="pub-item"><span class="pub-num">26.</span> Binquan Guo, Junteng Cao, Marie Siew, Binbin Chen, Tony Q.S. Quek, Han Zhu, &ldquo;<span class="pub-name">Accelerating Privacy-Preserving Federated Learning in Large-Scale LEO Satellite Systems</span>&rdquo;, in Proc. IEEE International Conference on Trust, Security and Privacy in Computing and Communications (<b>TrustCom</b>), Guiyang, Nov 2025. <a href="https://arxiv.org/pdf/2509.12222">[Preprint]</a></li>
-      <li class="pub-item"><span class="pub-num">25.</span> Bin Yang, Xuan Liang, Jianhua Tang, Marie Siew, &ldquo;<span class="pub-name">Buffer-Aided Semi-Asynchronous Federated Learning</span>&rdquo;, in Proc. IEEE International Conference on Communication Technology (<b>ICCT</b>), Shenyang, Oct 2025.</li>
-      <li class="pub-item"><span class="pub-num">24.</span> Ruide Cao, Marie Siew, David Yau, &ldquo;<span class="pub-name">A User-to-User Resource Reselling Game in Open RAN with Buffer Rollover</span>&rdquo;, in Proc. IEEE Global Communications Conference (<b>GLOBECOM</b>), Taipei, Dec 2025. <a href="https://arxiv.org/abs/2509.19392">[Preprint]</a></li>
-      <li class="pub-item"><span class="pub-num">23.</span> Xuang Liang, Jianhua Tang, and Marie Siew, &ldquo;<span class="pub-name">Decentralized Federated Learning Framework for Social IoT with Dynamic Network Topology</span>&rdquo;, IEEE Internet of Things Journal (<b>IoTJ</b>) 2025. <a href="https://ieeexplore.ieee.org/document/11067955">[Link]</a></li>
-      <li class="pub-item"><span class="pub-num">22.</span> <b>Marie Siew</b>, Haoran Zhang, Jong-Ik Park, Yuezhou Liu, Yichen Ruan, Lili Su, Stratis Ioannidis, Edmund Yeh, and Carlee Joe-Wong, &ldquo;<span class="pub-name">Fair Concurrent Training of Multiple Models in Federated Learning</span>&rdquo;, IEEE Transactions on Networking (<b>TON</b>) 2025. <a href="https://ieeexplore.ieee.org/document/11047262">[Link]</a> <a href="https://arxiv.org/abs/2404.13841">[Preprint]</a></li>
-      <li class="pub-item"><span class="pub-num">21.</span> Kai Han, Marie Siew*, Bingbing Xu, Shengjun Guo, Wenbin Gong*, Tony Q. S. Quek*, and Qianyi Ren, &ldquo;<span class="pub-name">On-Demand Optimization Method for Cross-Layer Topology in Multi-Task VLEO and Mega-LEO Heterogeneous Satellite Networks</span>&rdquo;, IEEE Transactions on Wireless Communication (<b>TWC</b>) 2025. <a href="https://ieeexplore.ieee.org/document/11029182">[Link]</a> <a href="https://www.techrxiv.org/doi/full/10.36227/techrxiv.172054205.51243418/v1">[Preprint]</a> *corresponding authors</li>
-      <li class="pub-item"><span class="pub-num">20.</span> Zejun Gong<sup>^</sup>, Haoran Zhang<sup>^</sup>, Marie Siew, Carlee Joe-Wong, Rachid El-Azouzi, &ldquo;<span class="pub-name">Group-based Client Sampling in Multi-Model Federated Learning</span>&rdquo;, in Proc. IEEE Vehicular Technology Conference (<b>VTC</b>) &ndash; Spring, Oslo, June 2025. <a href="https://ieeexplore.ieee.org/document/11174649">[Link]</a> <sup>^</sup>co-first authors</li>
-    </ol>
+    <div class="publication-card">
+  <div class="pub-year-heading">2020</div>
+      <ol class="pub-list">
+        <li class="pub-item"><span class="pub-num">4.</span> <b>Marie Siew</b>, Desmond Cai, Lingxiang Li, and Tony Q. S. Quek, &ldquo;<span class="pub-name">A Sharing-Economy Inspired Pricing Mechanism for Multi-Access Edge Computing</span>&rdquo;, in Proc. IEEE Global Communications Conference (<b>GLOBECOM</b>), Taipei, Dec 2020. <a href="https://ieeexplore.ieee.org/abstract/document/9322554">[Link]</a></li>
+        <li class="pub-item"><span class="pub-num">3.</span> <b>Marie Siew</b>, Desmond Cai, Lingxiang Li, Tony Q. S. Quek, &ldquo;<span class="pub-name">Dynamic Pricing for Resource-Quota Sharing in Multi-Access Edge Computing</span>&rdquo;, IEEE Trans. Network Science and Engineering (<b>TNSE</b>), vol. 7, no. 4, pp. 2901&ndash;2912, Oct 2020. <a href="https://ieeexplore.ieee.org/abstract/document/9119833">[Link]</a></li>
+        <li class="pub-item"><span class="pub-num">2.</span> Zhi Chen, Lingxiang Li, Marie Siew, and Tony Q. S. Quek, &ldquo;<span class="pub-name">Edge/Fog Computing Networks</span>&rdquo;, in <b>Wiley 5G Ref</b>, 2020. <a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/9781119471509.w5GRef086">[Link]</a></li>
+      </ol>
+    </div>
 
-    <div class="pub-year-heading">2024</div>
-    <ol class="pub-list">
-      <li class="pub-item"><span class="pub-num">19.</span> Hanqing Yang, Jingdi Chen, Marie Siew, Tania Lorido-Botran, Carlee Joe-Wong, &ldquo;<span class="pub-name">LLM-Powered Decentralized Generative Agents with Adaptive Hierarchical Knowledge Graph for Cooperative Planning</span>&rdquo;, AAAI 2025 Workshop on Multi-Agent AI in the Real World (<b>MARW</b>), Philadelphia, March 2025. <a href="https://happyeureka.github.io/damcs/">[Project]</a> <a href="https://arxiv.org/pdf/2502.05453">[Paper]</a> <a href="https://github.com/13RENDA/Mcrafter_LLM_Agent">[Code]</a></li>
-      <li class="pub-item"><span class="pub-num">18.</span> Aditya Kumar<sup>^</sup>, Hanqing Yang<sup>^</sup>, Wai Shun Lee, Jet Wei Goh, Carlee Joe-Wong, Marie Siew, &ldquo;<span class="pub-name">Towards Adversarially Robust Human-in-the-loop Learning for HVAC Systems</span>&rdquo;, AAAI 2025 Workshop on Artificial Intelligence for Wireless Communications and Networking (<b>AI4WCN</b>), Philadelphia, March 2025. <a href="https://openreview.net/forum?id=4Cdf8XL1YC">[Paper]</a> <sup>^</sup>co-first authors. *The first &amp; fourth authors are SUTD undergraduate students.</li>
-      <li class="pub-item"><span class="pub-num">17.</span> Kai Han, Marie Siew*, Bingbing Xu, Shengjun Guo, Tianxiang Wang, Wenbin Gong*, Tony Q. S. Quek*, and Qianyi Ren, &ldquo;<span class="pub-name">A Distributed Collaborative Data Relay Method: VLEO Earth Observation Constellation Cross-Layer Access to the Mega-LEO Satellite Internet</span>&rdquo;, IEEE Internet of Things Journal (<b>IoTJ</b>), 2024. <a href="https://ieeexplore.ieee.org/abstract/document/10772451">[Link]</a></li>
-      <li class="pub-item"><span class="pub-num">16.</span> Kai Han, Bingbing Xu, Marie Siew*, Wenbin Gong*, Tony Q. S. Quek*, and Qianyi Ren, &ldquo;<span class="pub-name">Distributed Multi-objective Topology Optimization Method in VLEO-LEO Satellite Networks</span>&rdquo;, in Proc. IEEE Global Communications Conference (<b>GLOBECOM</b>), Cape Town, South Africa, December 2024. <a href="https://ieeexplore.ieee.org/document/10901675">[Link]</a> *corresponding authors</li>
-      <li class="pub-item"><span class="pub-num">15.</span> Haoran Zhang, Zekai Li, Zejun Gong, Marie Siew*, Carlee Joe-Wong, Rachid El-Azouzi, &ldquo;<span class="pub-name">Optimal Variance-Reduced Client Sampling for Multiple Model Federated Learning</span>&rdquo;, in Proc. IEEE International Conference on Distributed Computing Systems (<b>ICDCS</b> Posters), Jersey City, July 2024. <a href="https://haoran-zh.github.io/Publications/ICDCS_Poster_MMFL_optimal_sampling__gradient_norm_.pdf">[Preprint]</a> <a href="https://haoran-zh.github.io/data/ICDCS_poster.pdf">[Poster]</a> *corresponding author <span class="pub-award">Best Poster Award!</span></li>
-      <li class="pub-item"><span class="pub-num">14.</span> Hanqing Yang, Marie Siew*, and Carlee Joe-Wong, &ldquo;<span class="pub-name">An LLM-Based Digital Twin for Optimizing Human-in-the Loop Systems</span>&rdquo;, in Proc. International Workshop on Foundation Models for Cyber-Physical Systems &amp; Internet of Things (<b>FMSys</b>), held at CPS-IoT Week, Hong Kong, May 2024. <a href="https://github.com/HappyEureka/LLM_digital_twin">[Code]</a> <a href="https://ieeexplore.ieee.org/document/10590311">[Paper]</a> <a href="https://arxiv.org/abs/2403.16809">[Preprint]</a> *corresponding author</li>
-    </ol>
-
-    <div class="pub-year-heading">2023</div>
-    <ol class="pub-list">
-      <li class="pub-item"><span class="pub-num">13.</span> Sha Xie, Marie Siew, Lingxiang Li, Zhi Chen, Tianlong Yang, &ldquo;<span class="pub-name">Minimizing the THz Communication Outage Probability with ISAC for Delay-Sensitive Services</span>&rdquo;, in Proc. IEEE Global Communications Conference (<b>GLOBECOM</b>), Kuala Lumpur, December 2023. <a href="https://ieeexplore.ieee.org/document/10437612">[Link]</a></li>
-      <li class="pub-item"><span class="pub-num">12.</span> <b>Marie Siew</b>, Shikhar Sharma, Kun Guo, Desmond Cai, Wanli Wen, Carlee Joe-Wong, Tony Q. S. Quek, &ldquo;<span class="pub-name">Towards Effective Resource Procurement in MEC: a Resource Re-selling Framework</span>&rdquo;, IEEE Trans. Services Computing (<b>TSC</b>), 2023. <a href="https://ieeexplore.ieee.org/document/10323475">[Paper]</a> <a href="https://arxiv.org/abs/2203.00825">[Preprint]</a></li>
-      <li class="pub-item"><span class="pub-num">11.</span> Xiongyue Wu, Jianhua Tang, and Marie Siew, &ldquo;<span class="pub-name">Digital Twin-assisted Semi-Federated Learning Framework for Industrial Edge Intelligence</span>&rdquo;, <b>China Communications</b>, 2023. <a href="https://ieeexplore.ieee.org/document/10495817">[Link]</a></li>
-      <li class="pub-item"><span class="pub-num">10.</span> Yuezhou Liu, Lili Su, Carlee Joe-Wong, Stratis Ioannidis, Edmund Yeh, Marie Siew, &ldquo;<span class="pub-name">Cache Enabled Federated Learning Systems</span>&rdquo;, in Proc. International Symposium on Theory, Algorithmic Foundations, and Protocol Design for Mobile Networks and Mobile Computing (ACM <b>MobiHoc</b>), Washington DC, October 2023. <a href="https://dl.acm.org/doi/abs/10.1145/3565287.3610264">[Link]</a></li>
-      <li class="pub-item"><span class="pub-num">9.</span> Shuying Gan, Marie Siew, Chao Xu and Tony Q. S. Quek, &ldquo;<span class="pub-name">Differentially Private Deep Q-Learning for Pattern Privacy Preservation in MEC Offloading</span>&rdquo;, in Proc. IEEE International Conference on Communications (<b>ICC</b>), Rome, May 2023. <a href="https://ieeexplore.ieee.org/document/10278840">[Link]</a> <a href="https://arxiv.org/abs/2302.04608">[Preprint]</a></li>
-      <li class="pub-item"><span class="pub-num">8.</span> <b>Marie Siew</b>, Shoba Arunasalam, Yichen Ruan, Ziwei Zhu, Lili Su, Stratis Ioannidis, Edmund Yeh, and Carlee Joe-Wong, &ldquo;<span class="pub-name">Fair Training of Multiple Federated Learning Models on Resource Constrained Network Devices</span>&rdquo;, in Proc. ACM/IEEE International Conference on Information Processing in Sensor Networks (<b>IPSN</b> Posters, CPS-IoT Week), San Antonio, May 2023. <a href="https://dl.acm.org/doi/abs/10.1145/3583120.3589835">[Link]</a> <span class="pub-award">Best Poster Award!</span></li>
-      <li class="pub-item"><span class="pub-num">7.</span> <b>Marie Siew</b>, Shikhar Sharma, and Carlee Joe-Wong, &ldquo;<span class="pub-name">ACRE: Actor Critic Reinforcement Learning for Failure-Aware Edge Computing Migrations</span>&rdquo;, in Proc. IEEE Conference on Information Science and Systems (<b>CISS</b>), Baltimore, March 2023. <a href="https://ieeexplore.ieee.org/abstract/document/10089694">[Link]</a></li>
-    </ol>
-
-    <div class="pub-year-heading">2021</div>
-    <ol class="pub-list">
-      <li class="pub-item"><span class="pub-num">6.</span> Lingxiang Li, Marie Siew, Tony Q. S. Quek, and Zhi Chen, &ldquo;<span class="pub-name">Optimal Pricing for Job Offloading in the MEC System with Two Priority Classes</span>&rdquo;, IEEE Trans. Vehicular Technology (<b>TVT</b>), vol. 70, no. 8, pp. 8080&ndash;8091, Aug. 2021. <a href="https://arxiv.org/abs/1905.07749">[Link]</a></li>
-      <li class="pub-item"><span class="pub-num">5.</span> <b>Marie Siew</b>, Kun Guo, Desmond Cai, Lingxiang Li, and Tony Q. S. Quek, &ldquo;<span class="pub-name">Let&rsquo;s Share VMs: Optimal Placement and Pricing across Base Stations in MEC Systems</span>&rdquo;, in Proc. IEEE International Conference on Computer Communications (<b>INFOCOM</b>), May 2021. <a href="https://ieeexplore.ieee.org/abstract/document/9488854">[Link]</a> <a href="https://arxiv.org/abs/2101.06129">[Preprint]</a></li>
-    </ol>
-
-    <div class="pub-year-heading">2020</div>
-    <ol class="pub-list">
-      <li class="pub-item"><span class="pub-num">4.</span> <b>Marie Siew</b>, Desmond Cai, Lingxiang Li, and Tony Q. S. Quek, &ldquo;<span class="pub-name">A Sharing-Economy Inspired Pricing Mechanism for Multi-Access Edge Computing</span>&rdquo;, in Proc. IEEE Global Communications Conference (<b>GLOBECOM</b>), Taipei, Dec 2020. <a href="https://ieeexplore.ieee.org/abstract/document/9322554">[Link]</a></li>
-      <li class="pub-item"><span class="pub-num">3.</span> <b>Marie Siew</b>, Desmond Cai, Lingxiang Li, Tony Q. S. Quek, &ldquo;<span class="pub-name">Dynamic Pricing for Resource-Quota Sharing in Multi-Access Edge Computing</span>&rdquo;, IEEE Trans. Network Science and Engineering (<b>TNSE</b>), vol. 7, no. 4, pp. 2901&ndash;2912, Oct 2020. <a href="https://ieeexplore.ieee.org/abstract/document/9119833">[Link]</a></li>
-      <li class="pub-item"><span class="pub-num">2.</span> Zhi Chen, Lingxiang Li, Marie Siew, and Tony Q. S. Quek, &ldquo;<span class="pub-name">Edge/Fog Computing Networks</span>&rdquo;, in <b>Wiley 5G Ref</b>, 2020. <a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/9781119471509.w5GRef086">[Link]</a></li>
-    </ol>
-
-    <div class="pub-year-heading">2019</div>
-    <ol class="pub-list">
-      <li class="pub-item"><span class="pub-num">1.</span> Lingxiang Li, Marie Siew, and Tony Q. S. Quek, &ldquo;<span class="pub-name">Learning-Based Pricing for Privacy-Preserving Job Offloading in Mobile Edge Computing</span>&rdquo;, in Proc. IEEE International Conference on Acoustics, Speech and Signal Processing (<b>ICASSP</b>), Brighton, UK, May 2019. <a href="https://ieeexplore.ieee.org/document/8682862">[Link]</a></li>
-    </ol>
-
-    <hr class="divider" style="margin-top:2.5rem;">
+    <div class="publication-card">
+  <div class="pub-year-heading">2019</div>
+      <ol class="pub-list">
+        <li class="pub-item"><span class="pub-num">1.</span> Lingxiang Li, Marie Siew, and Tony Q. S. Quek, &ldquo;<span class="pub-name">Learning-Based Pricing for Privacy-Preserving Job Offloading in Mobile Edge Computing</span>&rdquo;, in Proc. IEEE International Conference on Acoustics, Speech and Signal Processing (<b>ICASSP</b>), Brighton, UK, May 2019. <a href="https://ieeexplore.ieee.org/document/8682862">[Link]</a></li>
+      </ol>
+    </div>
 
     <div class="news-section">
       <p class="section-label">Code &amp; Resources</p>
@@ -886,8 +1031,6 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
       </ul>
     </div>
 
-    <hr class="divider" style="margin-top:2.5rem;">
-
     <div class="news-section">
       <p class="section-label">Honours &amp; Awards (Mentored Students)</p>
       <ul class="news-list" style="gap:0.4rem;">
@@ -897,8 +1040,6 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
         <li>Entrepreneurship Capstone Teams Fitback (Untradox) and KagaMe: Featured groups for InspireCon 2025.</li>
       </ul>
     </div>
-
-    <hr class="divider" style="margin-top:2.5rem;">
 
     <div class="news-section">
       <p class="section-label">Research Projects</p>
@@ -951,7 +1092,7 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
         <li>Track Chair, <span class="service-title">Workshop on Electronics Communication Engineering (WECE) 2026</span>.</li>
         <li>Publication Chair, <span class="service-title">IEEE TrustCom 2025</span>.</li>
         <li>Publication Chair, <span class="service-title">IEEE BigDataSE 2025</span>.</li>
-        <li>TPC Co-Chair, <span class="service-title">Workshop on the Economics of Fog, Edge and Cloud Computing (ECOFEC), IEEE SECON 2022</span>.</li>
+        <li>TPC Co-Chair, <span class="service-title">Workshop on the Economics of Fog, Edge and Cloud Computing (ECOFEC), IEEE SECON 2022</span>. <a href="https://secon2022.ieee-secon.org/authors/call-for-workshop-papers/ecofec-workshop-on-the-economics-of-fog-edge-and-cloud-computing/index.html">[Workshop link]</a></li>
       </ul>
     </div>
 
@@ -964,11 +1105,7 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
 
     <div class="exp-section">
       <h2>Guest Editor</h2>
-      <div class="exp-entry">
-        <div class="exp-role">Themed Collection</div>
-        <div class="exp-dates"></div>
-        <div class="exp-org">&ldquo;UAV-Enabled Air-Ground Integrated Networks and Intelligent Optimization&rdquo;, <em>Computers, Materials &amp; Continua</em></div>
-      </div>
+      <p class="guest-editor-entry">Themed Collection (2026&ndash;2027): <span class="service-title">&ldquo;UAV-Enabled Air-Ground Integrated Networks and Intelligent Optimization&rdquo;, <em>Computers, Materials &amp; Continua</em></span></p>
     </div>
 
     <div class="exp-section">
@@ -988,7 +1125,7 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
 
     <div class="exp-section">
       <h2>Technical Program Committee (TPC) Member</h2>
-      <ul class="news-list">
+      <ul class="news-list tpc-list">
         <li><span class="news-date">2027</span> <span><span class="service-title">IEEE INFOCOM 2027</span>, <span class="service-title">WiOpt 2027</span>.</span></li>
         <li><span class="news-date">2026</span> <span><span class="service-title">WiOpt 2026</span>, <span class="service-title">IEEE MASS 2026</span>, <span class="service-title">IEEE VTS APWCS 2026</span>, <span class="service-title">IEEE ICCT 2026</span>, <span class="service-title">ACM SIGMETRICS 2026 Student Research Competition</span>, <span class="service-title">AutoSys Workshop at MobiSys 2026</span>, <span class="service-title">NetCompute Workshop at IEEE INFOCOM 2026</span>.</span></li>
         <li><span class="news-date">2025</span> <span><span class="service-title">IEEE MASS 2025</span>, <span class="service-title">WiOpt 2025</span>, <span class="service-title">ACM/SIGAPP SAC 2025</span>.</span></li>
@@ -999,7 +1136,6 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
       </ul>
     </div>
 
-    <div class="exp-section">
     <div class="exp-section">
       <h2>Reviewer for Journals</h2>
       <ul class="news-list" style="gap:0.4rem;">
@@ -1026,7 +1162,7 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
         <li><span class="news-date">Aug 2026</span> <span><span class="service-title">CWI Amsterdam</span>: <em>&ldquo;Fair Concurrent Training of Multiple Models in Privacy-Preserving Settings&rdquo;</em>.</span></li>
         <li><span class="news-date">Aug 2026</span> <span><span class="service-title">SUTD ISTD Pillar</span>.</span></li>
         <li><span class="news-date">Jun 2026</span> <span><span class="service-title">Beijing University of Posts and Telecommunications, China (Online)</span>: <em>&ldquo;Fair Concurrent Training of Multiple Models in Privacy-Preserving Settings&rdquo;</em>.</span></li>
-        <li><span class="news-date">Apr 2026</span> <span><span class="service-title">Lorong AI, Singapore</span>: <em>&ldquo;Fair Concurrent Training of Multiple Models in Privacy-Preserving Settings&rdquo;</em>.</span></li>
+        <li><span class="news-date">Apr 2026</span> <span><span class="service-title">Lorong AI, Singapore</span>: <em>&ldquo;Fair Concurrent Training of Multiple Models in Privacy-Preserving Settings&rdquo;</em>. <a href="https://luma.com/km82xqa1">[Link]</a></span></li>
         <li><span class="news-date">May 2025</span> <span><span class="service-title">Beijing Jiaotong University, China</span>: <em>&ldquo;Harnessing Distributed Intelligence in Smart Cities: Multiple Model Federated Learning and Multi-LLM Agents&rdquo;</em>.</span></li>
         <li><span class="news-date">May 2025</span> <span><span class="service-title">Beijing Institute of Technology, China</span>: <em>&ldquo;Harnessing Distributed Intelligence in Smart Cities: Multiple Model Federated Learning and Multi-LLM Agents&rdquo;</em>.</span></li>
         <li><span class="news-date">Apr 2025</span> <span><span class="service-title">Harbin Institute of Technology, Shenzhen, Low-Latency Sensing, Communications, and Intelligence Group (Online)</span>: <em>&ldquo;Harnessing Distributed Intelligence in Smart Cities&rdquo;</em>.</span></li>
@@ -1058,6 +1194,8 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
         <li><div class="group-name">Qiankun Zheng</div><div class="group-detail"><span class="group-role">Visiting PhD Student</span><span class="group-affiliation">from XUPT</span><span class="group-date">Aug 2026 - Present</span></div></li>
 
         <li><div class="group-name">Haoqing Jiang</div><div class="group-detail"><span class="group-role">Visiting PhD Student</span><span class="group-affiliation">from Shanghai University</span><span class="group-date">Feb 2026 - Present</span></div></li>
+
+<li><div class="group-name"><a href="https://ngzhankang.github.io/" target="_blank">Ng Zhan Kang</a> </div><div class="group-detail"><span class="group-role">UROP Undergraduate Student</span><span class="group-date">Jan 2025 - Present</span></div></li>
 
 <li><div class="group-name"><a href="https://windjammer6.github.io/portfolio/" target="_blank">Goh Jet Wei</a></div><div class="group-detail"><span class="group-role">Undergraduate Student, UROP, SHARP-UROP</span><span class="group-date">May 2024 - Present</span></div></li>
 
@@ -1101,7 +1239,6 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
 
 <li><div class="group-name">Lucas Liew</div><div class="group-detail"><span class="group-role">UROP Undergraduate Student</span><span class="group-date">Sep 2025 - Present</span></div></li>
 
-<li><div class="group-name"><a href="https://ngzhankang.github.io/" target="_blank">Ng Zhan Kang</a> </div><div class="group-detail"><span class="group-role">UROP Undergraduate Student</span><span class="group-date">Jan 2025 - Present</span></div></li>
 
         <li><div class="group-name"><a href="https://www.alvinnws.com/" target="_blank">Alvin Ng Wei Sing</a></div><div class="group-detail"><span class="group-role">UROP Undergraduate Student</span><span class="group-date">Feb 2025 - Sep 2025</span></div></li>
 
@@ -1149,7 +1286,51 @@ I was a postdoctoral researcher in the ECE department, Carnegie Mellon Universit
   <!-- ═══ Openings ═══ -->
   <section class="page" id="page-openings" hidden>
     <h1 class="page-title">Openings</h1>
-    <p>Recruitment details will be available here soon.</p>
+    <div class="opening-section">
+      <h2>PhD Students</h2>
+      <p>I am recruiting <strong>1–2 fully funded PhD students for Fall 2027 / Spring 2028</strong> to join the Distributed And Networked Intelligence (DANNI) Lab at SUTD.</p>
+
+      <h3>Research Areas</h3>
+      <div class="research-topics-card">
+        <p>Potential research topics include, but are not limited to:</p>
+        <ul>
+          <li><strong>AI for Wireless Networks:</strong> AI/LLMs for wireless networks, AI-RAN, trustworthy and automated networks, neurosymbolic reasoning, and intent-driven networking.</li>
+          <li><strong>Federated and Distributed Learning:</strong> Federated fine-tuning of large models, and real-world applications of federated learning.</li>
+          <li><strong>Edge and Cloud Computing:</strong> Towards sustainable (carbon- and water-aware) distributed computing and learning, networked agent collaboration, networked physical AI, and edge and IoT networks.</li>
+        </ul>
+      </div>
+
+      <h3>Application Guidelines</h3>
+      <ul>
+        <li><a href="https://www.sutd.edu.sg/programme-listing/sutd-phd-programme/application/">SUTD PhD Programme – Application Guidelines</a></li>
+        <li>Fall 2027 application deadline: 31 March 2027.</li>
+        <li>English proficiency: TOEFL (internet-based) score of at least 90, or IELTS score of at least 6.5. This requirement is waived if English was the medium of instruction during your undergraduate studies.</li>
+      </ul>
+      <p>If you are interested, kindly email me with your CV, academic transcript, research interests, any representative publications or projects, and intended PhD intake.</p>
+      <p>Shortlisted Candidates will be contacted within 3 weeks. I apologize in advance if I'm unable to reply to all.</p>
+
+      <h3>Scholarships and Funding</h3>
+      <ul>
+        <li><a href="https://www.sutd.edu.sg/admissions/graduate/scholarship/sutd-graduate-fellowships-scholarships/">SUTD Graduate Fellowships and Scholarships</a></li>
+        <li><a href="https://www.a-star.edu.sg/scholarships/scholarships/ags--scholarship">A*STAR Graduate Scholarship (AGS)</a></li>
+      </ul>
+    </div>
+
+    <div class="opening-section">
+      <h2>Visiting Students and Research Interns</h2>
+      <p>I am also recruiting visiting students (including China Scholarship Council (CSC) visiting students) and research interns to join our lab and work on topics related to our core research interests.</p>
+      <p>If you are interested, kindly email me with the following:</p>
+      <ul>
+        <li>Your CV</li>
+        <li>Your research interests</li>
+        <li>Any representative publications or projects</li>
+        <li>Your intended start date and duration of visit or internship</li>
+      </ul>
+      <h3>Useful Link</h3>
+      <ul>
+        <li><a href="https://www.sutd.edu.sg/admissions/graduate/scholarship/sutd-managed-scholarships/china-scholarship-council-csc-sutd-joint-scholarship-programme/">China Scholarship Council (CSC) – SUTD Joint Scholarship Programme</a></li>
+      </ul>
+    </div>
   </section>
 
 </main>
